@@ -1,0 +1,32 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from sqlalchemy import text
+from backend.app.core.config import settings
+from backend.app.database.session import get_db
+from backend.app.modules.ai.service import AIService
+
+router = APIRouter(tags=["Health & Diagnostics"])
+ai_service = AIService()
+
+@router.get("/health")
+def health_check(db: Session = Depends(get_db)):
+    db_status = "connected"
+    try:
+        db.execute(text("SELECT 1"))
+    except Exception as e:
+        db_status = f"unhealthy: {str(e)}"
+
+    ai_status = ai_service.get_status()
+
+    return {
+        "status": "healthy",
+        "app_name": settings.APP_NAME,
+        "version": settings.APP_VERSION,
+        "environment": settings.APP_ENV,
+        "database": db_status,
+        "ai_provider": {
+            "name": ai_status["provider"],
+            "configured": ai_status["is_configured"],
+            "model": ai_status["model"]
+        }
+    }

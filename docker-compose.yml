@@ -1,0 +1,90 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.backend
+    container_name: chaos_canary_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=production
+      - DEBUG=false
+      - DATABASE_URL=postgresql://chaos:canary_secret@postgres:5432/chaos_canary
+      - REDIS_URL=redis://redis:6379/0
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash-lite}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - chaos_network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.frontend
+    container_name: chaos_canary_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - chaos_network
+
+  worker:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.worker
+    container_name: chaos_canary_worker
+    environment:
+      - DATABASE_URL=postgresql://chaos:canary_secret@postgres:5432/chaos_canary
+      - REDIS_URL=redis://redis:6379/0
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - chaos_network
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: chaos_canary_postgres
+    environment:
+      POSTGRES_USER: chaos
+      POSTGRES_PASSWORD: canary_secret
+      POSTGRES_DB: chaos_canary
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chaos -d chaos_canary"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - chaos_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: chaos_canary_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - chaos_network
+
+volumes:
+  postgres_data:
+
+networks:
+  chaos_network:
+    driver: bridge

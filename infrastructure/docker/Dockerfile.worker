@@ -1,0 +1,16 @@
+FROM mcr.microsoft.com/playwright/python:v1.49.0-jammy
+
+WORKDIR /app
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app
+
+COPY backend/requirements.txt /app/backend/requirements.txt
+RUN pip install --no-cache-dir -r /app/backend/requirements.txt
+RUN pip install --no-cache-dir playwright celery
+RUN playwright install chromium
+
+COPY worker/ /app/worker/
+COPY backend/ /app/backend/
+
+CMD ["python", "-m", "worker.app.tasks.worker_entry"]
