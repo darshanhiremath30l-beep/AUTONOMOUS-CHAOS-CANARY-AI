@@ -1159,6 +1159,10 @@ export const TopMenuBar: React.FC = () => {
       },
       { divider: true, label: '' },
       {
+        label: 'Intelligence Dashboard',
+        action: () => setActiveNav('dashboard'),
+      },
+      {
         label: 'Explorer',
         shortcut: 'Ctrl+Shift+E',
         action: () => {
@@ -2172,6 +2176,7 @@ export const TopMenuBar: React.FC = () => {
             <div className="max-h-72 overflow-y-auto space-y-0.5">
               {[
                 { label: 'Canary: Run Backend Pytest Suite', shortcut: 'pytest', action: () => { setActiveNav('ide'); setIsTerminalOpen(true); setActiveTerminalTab('terminal'); runTerminalCommand('pytest'); } },
+                { label: 'View: Open Intelligence Dashboard', shortcut: 'Ctrl+Shift+D', action: () => setActiveNav('dashboard') },
                 { label: 'View: Toggle Bottom Terminal Drawer', shortcut: 'Ctrl+`', action: () => { setActiveNav('ide'); setIsTerminalOpen((prev) => !prev); } },
                 { label: 'View: Toggle Word Wrap', shortcut: 'Alt+Z', action: () => triggerEditorAction('toggleWordWrap') },
                 { label: 'View: Open Explorer', shortcut: 'Ctrl+Shift+E', action: () => { setActiveNav('ide'); setIdeTab('explorer'); } },
@@ -2421,6 +2426,7 @@ export const TopMenuBar: React.FC = () => {
             <div className="max-h-72 overflow-y-auto space-y-0.5">
               {[
                 { label: 'Canary: Run Backend Pytest Suite', shortcut: 'pytest', action: () => { setActiveNav('ide'); setIsTerminalOpen(true); setActiveTerminalTab('terminal'); runTerminalCommand('pytest'); } },
+                { label: 'View: Open Intelligence Dashboard', shortcut: 'Ctrl+Shift+D', action: () => setActiveNav('dashboard') },
                 { label: 'View: Toggle Bottom Terminal Drawer', shortcut: 'Ctrl+`', action: () => { setActiveNav('ide'); setIsTerminalOpen((prev) => !prev); } },
                 { label: 'View: Toggle Word Wrap', shortcut: 'Alt+Z', action: () => triggerEditorAction('toggleWordWrap') },
                 { label: 'View: Open Explorer', shortcut: 'Ctrl+Shift+E', action: () => { setActiveNav('ide'); setIdeTab('explorer'); } },

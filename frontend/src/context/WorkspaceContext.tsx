@@ -9,7 +9,7 @@ import { projectService, ProjectListParams } from '../services/projectService';
 import { environmentService } from '../services/environmentService';
 import { processOpenedFolder, detectFileLanguage, IsolatedFile } from '../utils/folderTreeBuilder';
 
-export type NavItem = 'projects' | 'ide' | 'canvas' | 'network' | 'settings';
+export type NavItem = 'dashboard' | 'projects' | 'ide' | 'canvas' | 'network' | 'settings';
 export type IdeTab = 'explorer' | 'chat';
 export type TerminalTabType = 'problems' | 'output' | 'debug' | 'terminal' | 'ports' | 'comments';
 
@@ -173,7 +173,7 @@ const WorkspaceContext = createContext<WorkspaceContextType | undefined>(undefin
 export const WorkspaceProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [activeNav, setActiveNavState] = useState<NavItem>(() => {
     const saved = localStorage.getItem(STORAGE_ACTIVE_NAV) as NavItem | null;
-    return saved && ['projects', 'ide', 'canvas', 'network', 'settings'].includes(saved) ? saved : 'ide';
+    return saved && ['dashboard', 'projects', 'ide', 'canvas', 'network', 'settings'].includes(saved) ? saved : 'dashboard';
   });
 
   const setActiveNav = (nav: NavItem) => {

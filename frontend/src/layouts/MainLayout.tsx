@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Sparkles } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Sidebar } from '../components/Sidebar';
+import { DashboardView } from '../features/dashboard/DashboardView';
 import { IdeWorkspace } from '../features/ide/IdeWorkspace';
 import { LiveCanvas } from '../features/canvas/LiveCanvas';
 import { NetworkSimulatorView } from '../features/network/NetworkSimulatorView';
@@ -33,6 +34,10 @@ export const MainLayout: React.FC = () => {
       <div className="flex-1 flex overflow-hidden relative">
         <Sidebar />
         <main className="flex-1 flex overflow-hidden">
+          {activeNav === 'dashboard' && (
+            <DashboardView />
+          )}
+
           {activeNav === 'projects' && (
             <ProjectsView />
           )}

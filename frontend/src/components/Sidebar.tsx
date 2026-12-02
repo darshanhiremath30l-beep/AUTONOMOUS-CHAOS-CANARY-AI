@@ -1,11 +1,12 @@
 import React from 'react';
-import { FolderKanban, Folder, Code2, Network, Settings } from 'lucide-react';
+import { LayoutDashboard, FolderKanban, Folder, Code2, Network, Settings } from 'lucide-react';
 import { useWorkspace, NavItem } from '../context/WorkspaceContext';
 
 export const Sidebar: React.FC = () => {
   const { activeNav, setActiveNav, setIsSettingsOpen } = useWorkspace();
 
   const navItems: { id: NavItem; label: string; icon: React.FC<{ className?: string }> }[] = [
+    { id: 'dashboard', label: 'Intelligence Dashboard', icon: LayoutDashboard },
     { id: 'projects', label: 'Projects & Envs', icon: FolderKanban },
     { id: 'ide', label: 'IDE & Explorer', icon: Folder },
     { id: 'canvas', label: 'Live Canvas', icon: Code2 },
