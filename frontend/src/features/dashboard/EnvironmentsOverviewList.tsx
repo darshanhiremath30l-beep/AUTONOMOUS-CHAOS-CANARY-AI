@@ -16,28 +16,26 @@ export const EnvironmentsOverviewList: React.FC<EnvironmentsOverviewListProps> =
   isLoading,
 }) => {
   return (
-    <div className="p-5 rounded-xl border border-slate-800 bg-[#0c111c] flex flex-col h-full">
-      {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-800/80 mb-4">
+    <div className="p-5 rounded-2xl fn-surface-card flex flex-col h-full">
+      <div className="flex items-center justify-between pb-3 border-b border-[#3A506B]/60 mb-4">
         <div className="flex items-center gap-2">
-          <Server className="w-4 h-4 text-cyan-400" />
-          <h2 className="text-sm font-semibold text-slate-200">Target Environments</h2>
+          <Server className="w-4 h-4 text-[#F4D6B0]" />
+          <h2 className="text-sm font-semibold text-slate-100">Target Environments</h2>
         </div>
-        <span className="text-[11px] font-medium text-slate-400">
+        <span className="text-[11px] font-medium text-[#5BC0DE]">
           {environments.length} Configured
         </span>
       </div>
 
-      {/* Environments List */}
       <div className="flex-1 overflow-y-auto space-y-2.5 max-h-[320px] pr-1">
         {isLoading ? (
           <div className="animate-pulse space-y-2">
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="h-16 bg-slate-800/50 rounded-lg" />
+              <div key={i} className="h-16 bg-[#3A506B]/40 rounded-xl" />
             ))}
           </div>
         ) : environments.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-8 text-center text-slate-500">
+          <div className="flex flex-col items-center justify-center py-8 text-center text-slate-400">
             <Server className="w-8 h-8 mb-2 opacity-50" />
             <p className="text-xs">No environments in current scope.</p>
           </div>
@@ -48,47 +46,45 @@ export const EnvironmentsOverviewList: React.FC<EnvironmentsOverviewListProps> =
               <div
                 key={env.id}
                 onClick={() => onSelectEnvironment(isSelected ? undefined : env.id)}
-                className={`p-3 rounded-lg border transition-all cursor-pointer ${
+                className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-cyan-950/20 border-cyan-500/50 ring-1 ring-cyan-500/30'
-                    : 'bg-[#0f172a]/60 border-slate-800/80 hover:border-slate-700 hover:bg-[#111a2e]'
+                    ? 'bg-[#0B132B]/90 border-[#5BC0DE]/70 ring-1 ring-[#5BC0DE]/30'
+                    : 'bg-[#0B132B]/55 border-[#3A506B]/60 hover:border-[#5BC0DE]/45 hover:bg-[#1C2541]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold text-slate-200">{env.name}</span>
-                    <span className="text-[10px] px-1.5 py-0.2 rounded font-medium bg-slate-800 text-cyan-300 capitalize">
+                    <span className="text-xs font-semibold text-[#F4D6B0]">{env.name}</span>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-[#3A506B]/60 text-[#5BC0DE] capitalize">
                       {env.environment_type}
                     </span>
                   </div>
 
                   {env.is_active ? (
-                    <span className="flex items-center gap-1 text-[10px] font-medium text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/30">
+                    <span className="flex items-center gap-1 text-[10px] font-medium text-[#5BC0DE] bg-[#5BC0DE]/15 px-2 py-0.5 rounded-full border border-[#5BC0DE]/40">
                       <CheckCircle2 className="w-2.5 h-2.5" />
                       Active
                     </span>
                   ) : (
-                    <span className="flex items-center gap-1 text-[10px] text-slate-500">
+                    <span className="flex items-center gap-1 text-[10px] text-slate-400">
                       <Circle className="w-2 h-2" />
                       Inactive
                     </span>
                   )}
                 </div>
 
-                {/* Target URL */}
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-400 truncate mb-2">
-                  <Globe className="w-3 h-3 text-slate-500 shrink-0" />
+                <div className="flex items-center gap-1.5 text-[11px] text-slate-300 truncate mb-2">
+                  <Globe className="w-3 h-3 text-[#5BC0DE] shrink-0" />
                   <span className="truncate">{env.target_url}</span>
                 </div>
 
-                {/* SSRF Allowed Domains Whitelist */}
-                <div className="flex items-center gap-1 text-[10px] text-slate-400 pt-1.5 border-t border-slate-800/50">
-                  <Shield className="w-3 h-3 text-emerald-400 shrink-0" />
-                  <span>
+                <div className="flex items-center gap-1 text-[10px] text-slate-400 pt-1.5 border-t border-[#3A506B]/45">
+                  <Shield className="w-3 h-3 text-[#D97706] shrink-0" />
+                  <span className="truncate">
                     SSRF Whitelist:{' '}
                     {env.allowed_domains && env.allowed_domains.length > 0
                       ? env.allowed_domains.join(', ')
-                      : 'None specified (defaults to target origin)'}
+                      : 'Defaults to target origin'}
                   </span>
                 </div>
               </div>

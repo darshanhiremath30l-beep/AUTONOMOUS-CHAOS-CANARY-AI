@@ -271,26 +271,26 @@ export const TerminalDrawer: React.FC = () => {
             </button>
 
             {showSessionDropdown && (
-              <div className="absolute right-0 top-full mt-1 w-44 bg-[#1f2430] border border-slate-700 rounded shadow-xl py-1 z-50 text-xs">
+              <div className="absolute right-0 top-full mt-1 w-44 bg-[#1f2430] border border-[#3A506B] rounded shadow-xl py-1 z-50 text-xs">
                 <button
                   onClick={() => handleAddSession('powershell')}
-                  className="w-full text-left px-3 py-1.5 hover:bg-slate-700 text-slate-200 flex items-center gap-2"
+                  className="w-full text-left px-3 py-1.5 hover:bg-[#3A506B] text-slate-200 flex items-center gap-2"
                 >
                   <TerminalIcon className="w-3.5 h-3.5 text-sky-400" />
                   <span>PowerShell</span>
                 </button>
                 <button
                   onClick={() => handleAddSession('bash')}
-                  className="w-full text-left px-3 py-1.5 hover:bg-slate-700 text-slate-200 flex items-center gap-2"
+                  className="w-full text-left px-3 py-1.5 hover:bg-[#3A506B] text-slate-200 flex items-center gap-2"
                 >
                   <TerminalIcon className="w-3.5 h-3.5 text-amber-400" />
                   <span>Git Bash</span>
                 </button>
                 <button
                   onClick={() => handleAddSession('node')}
-                  className="w-full text-left px-3 py-1.5 hover:bg-slate-700 text-slate-200 flex items-center gap-2"
+                  className="w-full text-left px-3 py-1.5 hover:bg-[#3A506B] text-slate-200 flex items-center gap-2"
                 >
-                  <Code2 className="w-3.5 h-3.5 text-emerald-400" />
+                  <Code2 className="w-3.5 h-3.5 text-[#5BC0DE]" />
                   <span>Node.js REPL</span>
                 </button>
               </div>
@@ -307,7 +307,7 @@ export const TerminalDrawer: React.FC = () => {
               <MoreHorizontal className="w-3.5 h-3.5" />
             </button>
             {showMoreMenu && (
-              <div className="absolute right-0 top-full mt-1 w-40 bg-[#1f2430] border border-slate-700 rounded shadow-xl py-1 z-50 text-xs">
+              <div className="absolute right-0 top-full mt-1 w-40 bg-[#1f2430] border border-[#3A506B] rounded shadow-xl py-1 z-50 text-xs">
                 <button
                   onClick={() => {
                     clearTerminalOutput();
@@ -316,7 +316,7 @@ export const TerminalDrawer: React.FC = () => {
                     );
                     setShowMoreMenu(false);
                   }}
-                  className="w-full text-left px-3 py-1.5 hover:bg-slate-700 text-slate-200"
+                  className="w-full text-left px-3 py-1.5 hover:bg-[#3A506B] text-slate-200"
                 >
                   Clear Terminal
                 </button>
@@ -325,7 +325,7 @@ export const TerminalDrawer: React.FC = () => {
                     runTerminalCommand('pytest');
                     setShowMoreMenu(false);
                   }}
-                  className="w-full text-left px-3 py-1.5 hover:bg-slate-700 text-slate-200"
+                  className="w-full text-left px-3 py-1.5 hover:bg-[#3A506B] text-slate-200"
                 >
                   Run Pytest
                 </button>
@@ -381,7 +381,7 @@ export const TerminalDrawer: React.FC = () => {
                     ) : l.type === 'error' ? (
                       <span className="text-rose-400">{l.text}</span>
                     ) : l.type === 'success' ? (
-                      <span className="text-emerald-400">{l.text}</span>
+                      <span className="text-[#5BC0DE]">{l.text}</span>
                     ) : (
                       <span className="text-[#a0a0a0]">{l.text}</span>
                     )}
@@ -467,12 +467,12 @@ export const TerminalDrawer: React.FC = () => {
           <div className="flex-1 p-3 overflow-y-auto font-mono text-xs text-slate-400 space-y-1 select-text bg-[#181818]">
             <div className="text-slate-500 text-[11px] pb-2 mb-2 border-b border-[#2d2d2d] flex items-center justify-between">
               <span>Channel: FaultNova (Main)</span>
-              <span className="text-emerald-400">● Live Stream</span>
+              <span className="text-[#5BC0DE]">● Live Stream</span>
             </div>
             <div>[System] FaultNova background engine v1.0.0 active.</div>
             <div>[System] SQLite storage engine attached at chaos_canary.db.</div>
             <div>[System] Playwright headless CDP connection standing by.</div>
-            <div className="text-emerald-400">[Sync] Browser DOM hierarchy observer listening on port 5173.</div>
+            <div className="text-[#5BC0DE]">[Sync] Browser DOM hierarchy observer listening on port 5173.</div>
             <div className="text-sky-400">[Debug] Python debug adapter (debugpy) initialized on localhost:5678.</div>
           </div>
         )}
@@ -497,7 +497,7 @@ export const TerminalDrawer: React.FC = () => {
               }}
               className="flex items-center gap-2 pt-2 border-t border-[#2d2d2d] mt-2"
             >
-              <span className="text-emerald-400 font-bold">&gt;</span>
+              <span className="text-[#5BC0DE] font-bold">&gt;</span>
               <input
                 type="text"
                 value={debugConsoleInput}
@@ -527,13 +527,13 @@ export const TerminalDrawer: React.FC = () => {
                     <td className="py-2 px-3 text-sky-400 font-semibold">5173</td>
                     <td className="py-2 px-3">Vite Frontend Server</td>
                     <td className="py-2 px-3 text-slate-400">http://localhost:5173</td>
-                    <td className="py-2 px-3 text-emerald-400">● Running</td>
+                    <td className="py-2 px-3 text-[#5BC0DE]">● Running</td>
                   </tr>
                   <tr className="hover:bg-[#20232a]/50">
                     <td className="py-2 px-3 text-sky-400 font-semibold">8000</td>
                     <td className="py-2 px-3">FastAPI Backend API</td>
                     <td className="py-2 px-3 text-slate-400">http://127.0.0.1:8000</td>
-                    <td className="py-2 px-3 text-emerald-400">● Running</td>
+                    <td className="py-2 px-3 text-[#5BC0DE]">● Running</td>
                   </tr>
                   <tr className="hover:bg-[#20232a]/50">
                     <td className="py-2 px-3 text-sky-400 font-semibold">5678</td>

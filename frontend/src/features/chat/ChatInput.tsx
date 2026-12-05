@@ -73,7 +73,7 @@ export const ChatInput: React.FC<Props> = ({
             <button
               type="button"
               onClick={attachCurrentFile}
-              className="text-emerald-400/90 hover:text-emerald-300 hover:underline cursor-pointer flex items-center gap-1 font-mono"
+              className="text-[#5BC0DE]/90 hover:text-[#F4D6B0] hover:underline cursor-pointer flex items-center gap-1 font-mono"
             >
               + Attach {activeFile.name}
             </button>
@@ -82,7 +82,7 @@ export const ChatInput: React.FC<Props> = ({
       )}
 
       {/* Input Box matching the screenshot */}
-      <div className="relative rounded-xl border border-slate-800/90 bg-[#0e1420] focus-within:border-emerald-500/60 focus-within:ring-1 focus-within:ring-emerald-500/20 transition-all p-3 shadow-inner">
+      <div className="relative rounded-2xl border border-[#3A506B]/80 bg-[#1C2541] focus-within:border-[#5BC0DE]/70 focus-within:ring-1 focus-within:ring-[#5BC0DE]/25 transition-all p-3 shadow-inner">
         <textarea
           ref={textareaRef}
           value={text}
@@ -93,7 +93,7 @@ export const ChatInput: React.FC<Props> = ({
           className="w-full resize-none bg-transparent text-sm text-slate-100 placeholder-slate-500 focus:outline-none leading-relaxed font-sans"
         />
 
-        <div className="flex items-center justify-between mt-1 pt-1 border-t border-slate-800/50">
+        <div className="flex items-center justify-between mt-1 pt-1 border-t border-[#3A506B]/50">
           <div className="text-[11px] text-slate-500 flex items-center gap-1.5 font-mono">
             <span>Shift+Enter for newline</span>
             {attachedContexts.length === 0 && (
@@ -112,8 +112,8 @@ export const ChatInput: React.FC<Props> = ({
                 onClick={() => setShowAttachMenu((prev) => !prev)}
                 className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                   attachedContexts.length > 0
-                    ? 'text-emerald-400 bg-emerald-950/40 hover:bg-emerald-900/50'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+                    ? 'text-[#5BC0DE] bg-[#1C2541]/40 hover:bg-[#3A506B]/50'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-[#3A506B]/60'
                 }`}
                 title="Attach file or code selection to context"
               >
@@ -121,8 +121,8 @@ export const ChatInput: React.FC<Props> = ({
               </button>
 
               {showAttachMenu && (
-                <div className="absolute right-0 bottom-full mb-2 w-64 rounded-xl border border-slate-700/80 bg-[#111827] shadow-xl p-1.5 z-30 text-xs">
-                  <div className="px-2 py-1 text-[11px] font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                <div className="absolute right-0 bottom-full mb-2 w-64 rounded-xl border border-[#3A506B]/80 bg-[#1C2541] shadow-xl p-1.5 z-30 text-xs">
+                  <div className="px-2 py-1 text-[11px] font-semibold text-slate-400 uppercase tracking-wider border-b border-[#3A506B]/60">
                     Add Context
                   </div>
 
@@ -132,9 +132,9 @@ export const ChatInput: React.FC<Props> = ({
                       attachCurrentFile();
                       setShowAttachMenu(false);
                     }}
-                    className="w-full flex items-center gap-2 px-2.5 py-1.5 mt-1 rounded text-left text-slate-200 hover:bg-slate-800 disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer"
+                    className="w-full flex items-center gap-2 px-2.5 py-1.5 mt-1 rounded text-left text-slate-200 hover:bg-[#3A506B]/60 disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer"
                   >
-                    <FileText className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <FileText className="w-3.5 h-3.5 text-[#5BC0DE] shrink-0" />
                     <div className="truncate flex-1">
                       <div className="font-medium truncate">Current File</div>
                       <div className="text-[10px] text-slate-400 truncate">
@@ -149,9 +149,9 @@ export const ChatInput: React.FC<Props> = ({
                       attachSelectedCode();
                       setShowAttachMenu(false);
                     }}
-                    className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded text-left text-slate-200 hover:bg-slate-800 disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer"
+                    className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded text-left text-slate-200 hover:bg-[#3A506B]/60 disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer"
                   >
-                    <FileCode className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <FileCode className="w-3.5 h-3.5 text-[#5BC0DE] shrink-0" />
                     <div className="truncate flex-1">
                       <div className="font-medium truncate">Selected Code</div>
                       <div className="text-[10px] text-slate-400 truncate">
@@ -180,7 +180,7 @@ export const ChatInput: React.FC<Props> = ({
                 type="button"
                 onClick={handleSend}
                 disabled={!text.trim()}
-                className="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-40 disabled:hover:bg-emerald-600 transition-colors cursor-pointer shadow-sm"
+                className="p-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white disabled:opacity-40 disabled:hover:bg-[#D97706] transition-colors cursor-pointer shadow-sm"
                 title="Send to Gemini"
               >
                 <Send className="w-4 h-4" />

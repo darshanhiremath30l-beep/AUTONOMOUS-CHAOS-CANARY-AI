@@ -22,14 +22,14 @@ export const ChatMessageItem: React.FC<Props> = ({ message, onRegenerate }) => {
 
   return (
     <div className="w-full">
-      <div className="rounded-xl border border-slate-800/80 bg-[#121824]/90 p-3.5 shadow-sm transition-all hover:border-slate-700/80">
+      <div className="rounded-xl border border-[#3A506B]/80 bg-[#121824]/90 p-3.5 shadow-sm transition-all hover:border-[#3A506B]/80">
         {/* Header */}
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-1.5 font-semibold text-xs tracking-wide">
             {isUser ? (
               <span className="text-slate-200">You</span>
             ) : (
-              <div className="flex items-center gap-1.5 text-emerald-400">
+              <div className="flex items-center gap-1.5 text-[#5BC0DE]">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Gemini</span>
               </div>
@@ -39,13 +39,13 @@ export const ChatMessageItem: React.FC<Props> = ({ message, onRegenerate }) => {
           {!isUser && !message.is_error && !isIncomplete && (
             <button
               onClick={copyResponse}
-              className="text-slate-400 hover:text-slate-200 text-[11px] flex items-center gap-1 px-1.5 py-0.5 rounded hover:bg-slate-800 transition-colors cursor-pointer"
+              className="text-slate-400 hover:text-slate-200 text-[11px] flex items-center gap-1 px-1.5 py-0.5 rounded hover:bg-[#3A506B]/60 transition-colors cursor-pointer"
               title="Copy message"
             >
               {copied ? (
                 <>
-                  <Check className="w-3 h-3 text-emerald-400" />
-                  <span className="text-emerald-400">Copied</span>
+                  <Check className="w-3 h-3 text-[#5BC0DE]" />
+                  <span className="text-[#5BC0DE]">Copied</span>
                 </>
               ) : (
                 <>

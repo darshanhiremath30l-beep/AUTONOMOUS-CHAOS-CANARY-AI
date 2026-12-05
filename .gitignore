@@ -36,9 +36,12 @@ dist-ssr/
 
 # Environment & Secrets
 .env
+.env.*
+!.env.example
 .env*.local
 *.key
 *.pem
+*.secret
 
 # Database
 *.db

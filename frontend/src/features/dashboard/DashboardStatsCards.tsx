@@ -33,15 +33,15 @@ export const DashboardStatsCards: React.FC<DashboardStatsCardsProps> = ({
         {Array.from({ length: 8 }).map((_, idx) => (
           <div
             key={idx}
-            className="p-4 rounded-xl border border-slate-800 bg-[#0f172a]/60 animate-pulse flex flex-col justify-between h-32"
+            className="p-4 rounded-2xl fn-surface-card animate-pulse flex flex-col justify-between h-32"
           >
             <div className="flex items-center justify-between">
-              <div className="w-24 h-4 bg-slate-700/50 rounded" />
-              <div className="w-8 h-8 bg-slate-700/40 rounded-lg" />
+              <div className="w-24 h-4 bg-[#3A506B]/60 rounded-full" />
+              <div className="w-8 h-8 bg-[#3A506B]/50 rounded-xl" />
             </div>
             <div>
-              <div className="w-16 h-7 bg-slate-700/60 rounded mb-2" />
-              <div className="w-32 h-3 bg-slate-700/40 rounded" />
+              <div className="w-16 h-7 bg-[#3A506B]/60 rounded mb-2" />
+              <div className="w-32 h-3 bg-[#3A506B]/40 rounded-full" />
             </div>
           </div>
         ))}
@@ -51,9 +51,9 @@ export const DashboardStatsCards: React.FC<DashboardStatsCardsProps> = ({
 
   if (error || !stats) {
     return (
-      <div className="p-6 rounded-xl border border-rose-500/30 bg-rose-950/20 text-rose-300 text-xs">
-        <p className="font-semibold text-rose-200">Failed to load overview statistics.</p>
-        <p className="mt-1 text-slate-400">{error || 'Unable to connect to dashboard service.'}</p>
+      <div className="p-6 rounded-2xl border border-[#D97706]/40 bg-[#1C2541]/80 text-[#F4D6B0] text-xs">
+        <p className="font-semibold">Failed to load overview statistics.</p>
+        <p className="mt-1 text-slate-300">{error || 'Unable to connect to dashboard service.'}</p>
       </div>
     );
   }
@@ -65,7 +65,6 @@ export const DashboardStatsCards: React.FC<DashboardStatsCardsProps> = ({
       border: string;
       iconBg: string;
       valueColor: string;
-      badge?: string;
     },
     onClick?: () => void
   ) => {
@@ -75,19 +74,19 @@ export const DashboardStatsCards: React.FC<DashboardStatsCardsProps> = ({
       <div
         key={item.key}
         onClick={onClick}
-        className={`p-4 rounded-xl border bg-[#0e1420]/80 transition-all duration-200 flex flex-col justify-between ${
+        className={`p-4 rounded-2xl fn-surface-card transition-all duration-200 flex flex-col justify-between ${
           colorClasses.border
         } ${
           onClick
-            ? 'cursor-pointer hover:border-emerald-500/50 hover:bg-[#111a2e]/90 hover:shadow-lg hover:shadow-emerald-950/20 group'
+            ? 'cursor-pointer hover:border-[#5BC0DE]/70 hover:-translate-y-0.5 hover:shadow-[#5BC0DE]/10 group'
             : ''
         }`}
       >
         <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-medium text-slate-400 group-hover:text-slate-200 transition-colors">
+          <span className="text-xs font-medium text-[#F4D6B0]/80 group-hover:text-[#F4D6B0] transition-colors">
             {item.title}
           </span>
-          <div className={`p-2 rounded-lg ${colorClasses.iconBg}`}>
+          <div className={`p-2 rounded-xl border border-[#3A506B]/50 ${colorClasses.iconBg}`}>
             {icon}
           </div>
         </div>
@@ -98,8 +97,8 @@ export const DashboardStatsCards: React.FC<DashboardStatsCardsProps> = ({
               {item.formatted_value}
             </span>
             {isAwaiting && (
-              <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center gap-1">
-                <Clock className="w-2.5 h-2.5" />
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#D97706]/15 text-[#F4D6B0] border border-[#D97706]/40 flex items-center gap-1">
+                <Clock className="w-2.5 h-2.5 text-[#D97706]" />
                 Phase 3
               </span>
             )}
@@ -110,7 +109,7 @@ export const DashboardStatsCards: React.FC<DashboardStatsCardsProps> = ({
               {item.description}
             </p>
             {onClick && (
-              <ArrowUpRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 transition-colors shrink-0 ml-1" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#5BC0DE] transition-colors shrink-0 ml-1" />
             )}
           </div>
         </div>
@@ -120,94 +119,86 @@ export const DashboardStatsCards: React.FC<DashboardStatsCardsProps> = ({
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {/* 1. Total Projects */}
       {renderCard(
         stats.total_projects,
-        <FolderKanban className="w-4 h-4 text-emerald-400" />,
+        <FolderKanban className="w-4 h-4 text-[#5BC0DE]" />,
         {
-          border: 'border-emerald-900/40 hover:border-emerald-500/50',
-          iconBg: 'bg-emerald-500/10 text-emerald-400',
+          border: 'hover:border-[#5BC0DE]/60',
+          iconBg: 'bg-[#0B132B]/80 text-[#5BC0DE]',
           valueColor: 'text-slate-100',
         },
         () => setActiveNav('projects')
       )}
 
-      {/* 2. Total Environments */}
       {renderCard(
         stats.total_environments,
-        <Server className="w-4 h-4 text-cyan-400" />,
+        <Server className="w-4 h-4 text-[#F4D6B0]" />,
         {
-          border: 'border-cyan-900/40 hover:border-cyan-500/50',
-          iconBg: 'bg-cyan-500/10 text-cyan-400',
+          border: 'hover:border-[#F4D6B0]/50',
+          iconBg: 'bg-[#0B132B]/80 text-[#F4D6B0]',
           valueColor: 'text-slate-100',
         },
         () => setActiveNav('projects')
       )}
 
-      {/* 3. AI Conversations / Assistant Sessions */}
       {renderCard(
         stats.ai_conversations,
-        <Bot className="w-4 h-4 text-purple-400" />,
+        <Bot className="w-4 h-4 text-[#D97706]" />,
         {
-          border: 'border-purple-900/40 hover:border-purple-500/50',
-          iconBg: 'bg-purple-500/10 text-purple-400',
+          border: 'hover:border-[#D97706]/60',
+          iconBg: 'bg-[#0B132B]/80 text-[#D97706]',
           valueColor: 'text-slate-100',
         },
         () => setActiveNav('ide')
       )}
 
-      {/* 4. Total Executions (Phase 3) */}
       {renderCard(
         stats.total_executions,
-        <PlayCircle className="w-4 h-4 text-blue-400" />,
+        <PlayCircle className="w-4 h-4 text-[#5BC0DE]" />,
         {
-          border: 'border-slate-800',
-          iconBg: 'bg-blue-500/10 text-blue-400',
-          valueColor: 'text-slate-400',
+          border: '',
+          iconBg: 'bg-[#0B132B]/60 text-[#5BC0DE]/80',
+          valueColor: 'text-[#F4D6B0]/70',
         }
       )}
 
-      {/* 5. Passed Tests (Phase 3) */}
       {renderCard(
         stats.passed_tests,
-        <CheckCircle2 className="w-4 h-4 text-emerald-400" />,
+        <CheckCircle2 className="w-4 h-4 text-[#5BC0DE]" />,
         {
-          border: 'border-slate-800',
-          iconBg: 'bg-emerald-500/10 text-emerald-400',
-          valueColor: 'text-slate-400',
+          border: '',
+          iconBg: 'bg-[#0B132B]/60 text-[#5BC0DE]/80',
+          valueColor: 'text-[#F4D6B0]/70',
         }
       )}
 
-      {/* 6. Failed Tests (Phase 3) */}
       {renderCard(
         stats.failed_tests,
-        <XCircle className="w-4 h-4 text-rose-400" />,
+        <XCircle className="w-4 h-4 text-[#D97706]" />,
         {
-          border: 'border-slate-800',
-          iconBg: 'bg-rose-500/10 text-rose-400',
-          valueColor: 'text-slate-400',
+          border: '',
+          iconBg: 'bg-[#0B132B]/60 text-[#D97706]/90',
+          valueColor: 'text-[#F4D6B0]/70',
         }
       )}
 
-      {/* 7. Detected Bugs (Phase 3) */}
       {renderCard(
         stats.detected_bugs,
-        <Bug className="w-4 h-4 text-amber-400" />,
+        <Bug className="w-4 h-4 text-[#D97706]" />,
         {
-          border: 'border-slate-800',
-          iconBg: 'bg-amber-500/10 text-amber-400',
-          valueColor: 'text-slate-400',
+          border: '',
+          iconBg: 'bg-[#0B132B]/60 text-[#D97706]/90',
+          valueColor: 'text-[#F4D6B0]/70',
         }
       )}
 
-      {/* 8. Test Coverage (Phase 3) */}
       {renderCard(
         stats.test_coverage,
-        <ShieldCheck className="w-4 h-4 text-teal-400" />,
+        <ShieldCheck className="w-4 h-4 text-[#F4D6B0]" />,
         {
-          border: 'border-slate-800',
-          iconBg: 'bg-teal-500/10 text-teal-400',
-          valueColor: 'text-slate-400',
+          border: '',
+          iconBg: 'bg-[#0B132B]/60 text-[#F4D6B0]/85',
+          valueColor: 'text-[#F4D6B0]/70',
         }
       )}
     </div>

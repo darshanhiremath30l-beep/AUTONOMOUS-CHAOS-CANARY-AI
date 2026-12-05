@@ -103,7 +103,7 @@ export const EnvironmentManagerModal: React.FC = () => {
   const getTypeBadgeClass = (type: string) => {
     switch (type.toLowerCase()) {
       case 'development':
-        return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+        return 'bg-[#5BC0DE]/10 text-[#5BC0DE] border-[#5BC0DE]/20';
       case 'testing':
         return 'bg-blue-500/10 text-blue-400 border-blue-500/20';
       case 'staging':
@@ -118,11 +118,11 @@ export const EnvironmentManagerModal: React.FC = () => {
   return (
     <>
       <div className="fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl max-w-2xl w-full shadow-2xl flex flex-col max-h-[85vh] overflow-hidden">
+        <div className="bg-[#1C2541] border border-[#3A506B]/60 rounded-xl max-w-2xl w-full shadow-2xl flex flex-col max-h-[85vh] overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#090d16]">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-[#3A506B]/60 bg-[#0B132B]">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <div className="w-8 h-8 rounded-lg bg-[#5BC0DE]/10 border border-[#5BC0DE]/20 flex items-center justify-center text-[#5BC0DE]">
                 <Layers className="w-4 h-4" />
               </div>
               <div>
@@ -136,7 +136,7 @@ export const EnvironmentManagerModal: React.FC = () => {
             </div>
             <button
               onClick={() => setIsEnvironmentManagerOpen(false)}
-              className="text-slate-400 hover:text-slate-200 p-1.5 rounded-lg hover:bg-slate-800/60 transition-colors"
+              className="text-slate-400 hover:text-slate-200 p-1.5 rounded-lg hover:bg-[#3A506B]/60 transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -161,7 +161,7 @@ export const EnvironmentManagerModal: React.FC = () => {
                   setEditingEnv(null);
                   setIsEnvFormOpen(true);
                 }}
-                className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium flex items-center gap-1.5 transition-colors shadow-sm"
+                className="px-3 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium flex items-center gap-1.5 transition-colors shadow-sm"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Environment
@@ -170,11 +170,11 @@ export const EnvironmentManagerModal: React.FC = () => {
 
             {isLoading ? (
               <div className="py-12 flex flex-col items-center justify-center text-slate-400 gap-2">
-                <Loader2 className="w-6 h-6 animate-spin text-emerald-400" />
+                <Loader2 className="w-6 h-6 animate-spin text-[#5BC0DE]" />
                 <span className="text-xs">Loading environments...</span>
               </div>
             ) : projectEnvs.length === 0 ? (
-              <div className="py-10 text-center border border-dashed border-slate-800 rounded-xl bg-slate-900/30">
+              <div className="py-10 text-center border border-dashed border-[#3A506B]/60 rounded-xl bg-[#1C2541]/30">
                 <Layers className="w-8 h-8 text-slate-600 mx-auto mb-2" />
                 <p className="text-xs text-slate-400 mb-3">No environments configured yet for this project.</p>
                 <button
@@ -182,7 +182,7 @@ export const EnvironmentManagerModal: React.FC = () => {
                     setEditingEnv(null);
                     setIsEnvFormOpen(true);
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium inline-flex items-center gap-1 transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-200 text-xs font-medium inline-flex items-center gap-1 transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" /> Create Initial Environment
                 </button>
@@ -194,8 +194,8 @@ export const EnvironmentManagerModal: React.FC = () => {
                     key={env.id}
                     className={`p-4 rounded-xl border transition-all ${
                       env.is_active
-                        ? 'bg-emerald-950/20 border-emerald-500/40 shadow-sm'
-                        : 'bg-slate-900/60 border-slate-800 hover:border-slate-700/80'
+                        ? 'bg-[#1C2541]/20 border-[#5BC0DE]/40 shadow-sm'
+                        : 'bg-[#1C2541]/60 border-[#3A506B]/60 hover:border-[#3A506B]/80'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -210,8 +210,8 @@ export const EnvironmentManagerModal: React.FC = () => {
                             {env.environment_type}
                           </span>
                           {env.is_active && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#5BC0DE]/20 text-[#5BC0DE] border border-[#5BC0DE]/30">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#5BC0DE] animate-pulse"></span>
                               Active Target
                             </span>
                           )}
@@ -227,7 +227,7 @@ export const EnvironmentManagerModal: React.FC = () => {
                             href={env.target_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-xs font-mono text-emerald-400 hover:text-emerald-300 flex items-center gap-1"
+                            className="text-xs font-mono text-[#5BC0DE] hover:text-[#F4D6B0] flex items-center gap-1"
                           >
                             {env.target_url}
                             <ExternalLink className="w-2.5 h-2.5" />
@@ -239,7 +239,7 @@ export const EnvironmentManagerModal: React.FC = () => {
                         {!env.is_active && (
                           <button
                             onClick={() => handleActivate(env.id)}
-                            className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 text-xs font-medium flex items-center gap-1 transition-colors border border-slate-700/60"
+                            className="px-2.5 py-1 rounded-lg bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-300 hover:text-[#5BC0DE] text-xs font-medium flex items-center gap-1 transition-colors border border-[#3A506B]/60"
                             title="Set as active environment for testing"
                           >
                             <Check className="w-3 h-3" />
@@ -251,14 +251,14 @@ export const EnvironmentManagerModal: React.FC = () => {
                             setEditingEnv(env);
                             setIsEnvFormOpen(true);
                           }}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors"
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#3A506B]/60 transition-colors"
                           title="Edit environment"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handleDelete(env.id, env.name)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-colors"
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-[#3A506B]/60 transition-colors"
                           title="Delete environment"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -272,10 +272,10 @@ export const EnvironmentManagerModal: React.FC = () => {
           </div>
 
           {/* Footer */}
-          <div className="px-6 py-3 border-t border-slate-800 bg-[#090d16] flex justify-end">
+          <div className="px-6 py-3 border-t border-[#3A506B]/60 bg-[#0B132B] flex justify-end">
             <button
               onClick={() => setIsEnvironmentManagerOpen(false)}
-              className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors"
+              className="px-4 py-2 rounded-lg bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-300 text-xs font-medium transition-colors"
             >
               Done
             </button>

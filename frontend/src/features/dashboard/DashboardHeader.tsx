@@ -28,21 +28,20 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
   isLoading,
 }) => {
   return (
-    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800/80">
-      {/* Title & Description */}
+    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#3A506B]/60">
       <div>
-        <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+        <div className="flex items-center gap-3">
+          <div className="p-2 rounded-2xl bg-[#1C2541] border border-[#5BC0DE]/40 text-[#5BC0DE] shadow-md shadow-[#5BC0DE]/10">
             <Activity className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-              FaultNova Intelligence Dashboard
-              <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
-                Phase 2
+            <h1 className="text-xl font-bold text-slate-100 flex items-center gap-2.5">
+              <span>FaultNova Intelligence Dashboard</span>
+              <span className="text-[10px] uppercase font-semibold px-2.5 py-0.5 rounded-full bg-[#D97706]/20 text-[#F4D6B0] border border-[#D97706]/50">
+                PostgreSQL Live
               </span>
             </h1>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[#F4D6B0]/75 mt-0.5">
               Autonomous verification telemetry, live project health, and environment intelligence.
             </p>
           </div>
@@ -51,63 +50,59 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
 
       {/* Filters & Actions */}
       <div className="flex flex-wrap items-center gap-2.5">
-        {/* Project Selector */}
-        <div className="flex items-center gap-1.5 bg-[#0f172a] border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-300">
-          <FolderKanban className="w-3.5 h-3.5 text-emerald-400" />
+        <div className="flex items-center gap-1.5 bg-[#1C2541]/90 border border-[#3A506B]/70 rounded-full px-3 py-1.5 text-xs text-slate-200 shadow-sm">
+          <FolderKanban className="w-3.5 h-3.5 text-[#5BC0DE]" />
           <select
             value={selectedProjectId || ''}
             onChange={(e) => onSelectProject(e.target.value ? e.target.value : undefined)}
-            className="bg-transparent text-slate-200 outline-none text-xs cursor-pointer font-medium"
+            className="bg-transparent text-slate-100 outline-none text-xs cursor-pointer font-medium"
             title="Filter by Project"
           >
-            <option value="" className="bg-[#0f172a] text-slate-300">All Projects</option>
+            <option value="" className="bg-[#1C2541] text-slate-200">All Projects</option>
             {projects.map((p) => (
-              <option key={p.id} value={p.id} className="bg-[#0f172a] text-slate-200">
+              <option key={p.id} value={p.id} className="bg-[#1C2541] text-slate-100">
                 {p.name}
               </option>
             ))}
           </select>
         </div>
 
-        {/* Environment Selector */}
-        <div className="flex items-center gap-1.5 bg-[#0f172a] border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-300">
-          <Server className="w-3.5 h-3.5 text-cyan-400" />
+        <div className="flex items-center gap-1.5 bg-[#1C2541]/90 border border-[#3A506B]/70 rounded-full px-3 py-1.5 text-xs text-slate-200 shadow-sm">
+          <Server className="w-3.5 h-3.5 text-[#F4D6B0]" />
           <select
             value={selectedEnvironmentId || ''}
             onChange={(e) => onSelectEnvironment(e.target.value ? e.target.value : undefined)}
-            className="bg-transparent text-slate-200 outline-none text-xs cursor-pointer font-medium"
+            className="bg-transparent text-slate-100 outline-none text-xs cursor-pointer font-medium"
             title="Filter by Environment"
           >
-            <option value="" className="bg-[#0f172a] text-slate-300">All Environments</option>
+            <option value="" className="bg-[#1C2541] text-slate-200">All Environments</option>
             {environments.map((e) => (
-              <option key={e.id} value={e.id} className="bg-[#0f172a] text-slate-200">
+              <option key={e.id} value={e.id} className="bg-[#1C2541] text-slate-100">
                 {e.name} ({e.environment_type})
               </option>
             ))}
           </select>
         </div>
 
-        {/* Date Range Filter */}
-        <div className="flex items-center gap-1.5 bg-[#0f172a] border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-300">
-          <Calendar className="w-3.5 h-3.5 text-purple-400" />
+        <div className="flex items-center gap-1.5 bg-[#1C2541]/90 border border-[#3A506B]/70 rounded-full px-3 py-1.5 text-xs text-slate-200 shadow-sm">
+          <Calendar className="w-3.5 h-3.5 text-[#D97706]" />
           <select
             value={dateRange}
             onChange={(e) => onSelectDateRange(e.target.value as DashboardDateRange)}
-            className="bg-transparent text-slate-200 outline-none text-xs cursor-pointer font-medium"
+            className="bg-transparent text-slate-100 outline-none text-xs cursor-pointer font-medium"
             title="Filter by Date Range"
           >
-            <option value="today" className="bg-[#0f172a] text-slate-200">Today</option>
-            <option value="7d" className="bg-[#0f172a] text-slate-200">Last 7 Days</option>
-            <option value="30d" className="bg-[#0f172a] text-slate-200">Last 30 Days</option>
-            <option value="all" className="bg-[#0f172a] text-slate-200">All Time</option>
+            <option value="today" className="bg-[#1C2541] text-slate-100">Today</option>
+            <option value="7d" className="bg-[#1C2541] text-slate-100">Last 7 Days</option>
+            <option value="30d" className="bg-[#1C2541] text-slate-100">Last 30 Days</option>
+            <option value="all" className="bg-[#1C2541] text-slate-100">All Time</option>
           </select>
         </div>
 
-        {/* Refresh Button */}
         <button
           onClick={onRefresh}
           disabled={isLoading}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-400 border border-emerald-500/40 text-xs font-medium transition-all cursor-pointer disabled:opacity-50"
+          className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#5BC0DE]/20 to-[#3A506B]/60 hover:from-[#5BC0DE]/30 hover:to-[#3A506B] text-[#5BC0DE] hover:text-[#F4D6B0] border border-[#5BC0DE]/50 text-xs font-semibold transition-all cursor-pointer disabled:opacity-50 shadow-sm"
           title="Refresh Dashboard Data"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />

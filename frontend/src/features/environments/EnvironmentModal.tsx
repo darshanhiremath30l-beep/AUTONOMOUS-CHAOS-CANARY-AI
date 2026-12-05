@@ -112,11 +112,11 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-[#0f172a] border border-slate-800 rounded-xl max-w-md w-full shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+      <div className="bg-[#1C2541] border border-[#3A506B]/60 rounded-xl max-w-md w-full shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#090d16]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#3A506B]/60 bg-[#0B132B]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <div className="w-8 h-8 rounded-lg bg-[#5BC0DE]/10 border border-[#5BC0DE]/20 flex items-center justify-center text-[#5BC0DE]">
               <Layers className="w-4 h-4" />
             </div>
             <div>
@@ -128,7 +128,7 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-200 p-1.5 rounded-lg hover:bg-slate-800/60 transition-colors"
+            className="text-slate-400 hover:text-slate-200 p-1.5 rounded-lg hover:bg-[#3A506B]/60 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -151,7 +151,7 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Staging Cluster A"
-              className="w-full bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 transition-colors"
+              className="w-full bg-[#1C2541]/90 border border-[#3A506B]/80 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-[#5BC0DE] transition-colors"
             />
           </div>
 
@@ -160,7 +160,7 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
             <select
               value={environmentType}
               onChange={(e) => setEnvironmentType(e.target.value)}
-              className="w-full bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
+              className="w-full bg-[#1C2541]/90 border border-[#3A506B]/80 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-[#5BC0DE]"
             >
               <option value="development">Development</option>
               <option value="testing">Testing</option>
@@ -178,7 +178,7 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
               value={targetUrl}
               onChange={(e) => setTargetUrl(e.target.value)}
               placeholder="http://localhost:3000"
-              className="w-full bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-2 text-sm text-slate-100 font-mono focus:outline-none focus:border-emerald-500 transition-colors"
+              className="w-full bg-[#1C2541]/90 border border-[#3A506B]/80 rounded-lg px-3 py-2 text-sm text-slate-100 font-mono focus:outline-none focus:border-[#5BC0DE] transition-colors"
             />
             <p className="text-[11px] text-slate-500 mt-1">URL where tests and Live Canvas will target.</p>
           </div>
@@ -190,7 +190,7 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="e.g. Internal staging environment for pre-release verification"
-              className="w-full bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 resize-none"
+              className="w-full bg-[#1C2541]/90 border border-[#3A506B]/80 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-[#5BC0DE] resize-none"
             />
           </div>
 
@@ -209,22 +209,22 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
                     handleAddDomain();
                   }
                 }}
-                className="flex-1 bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-1.5 text-xs text-slate-100 font-mono focus:outline-none focus:border-emerald-500"
+                className="flex-1 bg-[#1C2541]/90 border border-[#3A506B]/80 rounded-lg px-3 py-1.5 text-xs text-slate-100 font-mono focus:outline-none focus:border-[#5BC0DE]"
               />
               <button
                 type="button"
                 onClick={handleAddDomain}
-                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1 transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-200 text-xs font-medium flex items-center gap-1 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" /> Add
               </button>
             </div>
             {allowedDomains.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto p-1 bg-slate-900/50 rounded-lg border border-slate-800">
+              <div className="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto p-1 bg-[#1C2541]/50 rounded-lg border border-[#3A506B]/60">
                 {allowedDomains.map((domain) => (
                   <span
                     key={domain}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 border border-slate-700/60 text-xs text-slate-300 font-mono"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#3A506B]/60 border border-[#3A506B]/60 text-xs text-slate-300 font-mono"
                   >
                     {domain}
                     <button
@@ -247,7 +247,7 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
               id="envIsActive"
               checked={isActive}
               onChange={(e) => setIsActive(e.target.checked)}
-              className="w-4 h-4 rounded border-slate-700 bg-slate-900 text-emerald-500 focus:ring-emerald-500/20"
+              className="w-4 h-4 rounded border-[#3A506B] bg-[#1C2541] text-[#5BC0DE] focus:ring-[#5BC0DE]/25"
             />
             <label htmlFor="envIsActive" className="text-xs text-slate-300 cursor-pointer">
               Set as active environment for this project
@@ -255,18 +255,18 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
           </div>
 
           {/* Actions */}
-          <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-2.5">
+          <div className="pt-3 border-t border-[#3A506B]/60 flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-800 text-slate-300 text-xs font-medium transition-colors"
+              className="px-4 py-2 rounded-lg bg-[#3A506B]/80 hover:bg-[#3A506B]/60 text-slate-300 text-xs font-medium transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium flex items-center gap-1.5 transition-colors disabled:opacity-50"
+              className="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium flex items-center gap-1.5 transition-colors disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

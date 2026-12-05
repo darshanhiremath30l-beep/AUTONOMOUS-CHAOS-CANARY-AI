@@ -1,5 +1,5 @@
 import uuid
-from typing import Optional
+from typing import List, Optional
 from sqlalchemy import String, Boolean, Text, ForeignKey, JSON
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from backend.app.database.base import Base, TimestampMixin
@@ -19,3 +19,4 @@ class Environment(Base, TimestampMixin):
 
     # Relationships
     project: Mapped["Project"] = relationship("Project", back_populates="environments")
+    browser_sessions: Mapped[List["BrowserSession"]] = relationship("BrowserSession", back_populates="environment")

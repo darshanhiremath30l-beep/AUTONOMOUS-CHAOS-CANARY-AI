@@ -29,11 +29,11 @@ export const MainLayout: React.FC = () => {
   }, [toggleGeminiDrawer]);
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#0b0f17] text-slate-100 overflow-hidden font-sans">
+    <div className="h-screen w-screen flex flex-col fn-ambient-bg text-slate-100 overflow-hidden font-sans">
       <Navbar />
       <div className="flex-1 flex overflow-hidden relative">
         <Sidebar />
-        <main className="flex-1 flex overflow-hidden">
+        <main className="flex-1 flex overflow-hidden relative">
           {activeNav === 'dashboard' && (
             <DashboardView />
           )}
@@ -58,7 +58,7 @@ export const MainLayout: React.FC = () => {
         {/* Global Omnipresent Gemini Assistant Side Drawer */}
         {isGeminiDrawerOpen && (
           <aside
-            className="w-[480px] max-w-[92vw] h-full border-l border-slate-800 bg-[#0b0f17] shadow-2xl flex flex-col z-30 animate-in slide-in-from-right duration-200"
+            className="w-[480px] max-w-[92vw] h-full border-l border-[#3A506B]/70 bg-[#0B132B]/95 backdrop-blur-xl shadow-2xl flex flex-col z-30 animate-in slide-in-from-right duration-200"
             role="complementary"
             aria-label="Gemini AI Assistant Drawer"
           >
@@ -67,14 +67,14 @@ export const MainLayout: React.FC = () => {
         )}
       </div>
 
-      {/* Floating Quick Access Button when drawer is closed */}
+      {/* Floating Quick Access Pill matching palette */}
       {!isGeminiDrawerOpen && (
         <button
           onClick={toggleGeminiDrawer}
-          className="fixed bottom-4 right-4 z-40 flex items-center gap-2 px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs shadow-lg shadow-emerald-950/60 hover:shadow-emerald-900/80 transition-all cursor-pointer border border-emerald-400/40 select-none group"
+          className="fixed bottom-4 right-4 z-40 flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#D97706] to-[#b86205] hover:from-[#e6820e] hover:to-[#D97706] text-white font-semibold text-xs shadow-lg shadow-[#D97706]/30 hover:shadow-[#D97706]/50 transition-all cursor-pointer border border-[#F4D6B0]/40 select-none group"
           title="Direct Gemini Assistant Drawer (Ctrl+I)"
         >
-          <Sparkles className="w-4 h-4 text-emerald-200 group-hover:rotate-12 transition-transform" />
+          <Sparkles className="w-4 h-4 text-[#F4D6B0] group-hover:rotate-12 transition-transform" />
           <span>Ask Gemini</span>
         </button>
       )}

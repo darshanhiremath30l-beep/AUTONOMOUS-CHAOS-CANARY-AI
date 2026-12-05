@@ -123,12 +123,12 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
           return (
             <div
               key={idx}
-              className="my-3 rounded-lg border border-slate-700/60 bg-[#070b12] overflow-hidden font-mono text-xs shadow-md"
+              className="my-3 rounded-lg border border-[#3A506B]/60 bg-[#070b12] overflow-hidden font-mono text-xs shadow-md"
             >
-              <div className="flex items-center justify-between px-3 py-1.5 border-b border-slate-800 bg-[#0e1420] text-slate-400">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-400/90 flex items-center gap-1.5">
+              <div className="flex items-center justify-between px-3 py-1.5 border-b border-[#3A506B]/60 bg-[#1C2541] text-slate-400">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5BC0DE]/90 flex items-center gap-1.5">
                   {isFaultBlock ? <Zap className="w-3 h-3 text-amber-400" /> : null}
-                  {isTerminalBlock ? <Play className="w-3 h-3 text-emerald-400" /> : null}
+                  {isTerminalBlock ? <Play className="w-3 h-3 text-[#5BC0DE]" /> : null}
                   {language}
                 </span>
 
@@ -137,10 +137,10 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
                   {isTerminalBlock && (
                     <button
                       onClick={() => handleRunCommand(code, idx)}
-                      className="flex items-center gap-1 text-[11px] font-sans font-medium text-emerald-300 hover:text-emerald-100 bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/40 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-sm"
+                      className="flex items-center gap-1 text-[11px] font-sans font-medium text-[#F4D6B0] hover:text-white bg-[#1C2541]/80 hover:bg-[#3A506B] border border-[#5BC0DE]/40 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-sm"
                       title="Directly execute in FaultNova integrated terminal"
                     >
-                      <Play className="w-3 h-3 text-emerald-400 fill-emerald-400" />
+                      <Play className="w-3 h-3 text-[#5BC0DE] fill-[#5BC0DE]" />
                       <span>{actionDoneIndex[idx] || 'Run in Terminal'}</span>
                     </button>
                   )}
@@ -181,10 +181,10 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
                   {isNavigateBlock && (
                     <button
                       onClick={() => executeAgentAction('navigate', code.replace('target:', '').trim())}
-                      className="flex items-center gap-1 text-[11px] font-sans font-medium text-emerald-300 hover:text-emerald-100 bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/40 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-sm"
+                      className="flex items-center gap-1 text-[11px] font-sans font-medium text-[#F4D6B0] hover:text-white bg-[#1C2541]/80 hover:bg-[#3A506B] border border-[#5BC0DE]/40 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-sm"
                       title="Switch view"
                     >
-                      <ArrowRight className="w-3 h-3 text-emerald-400" />
+                      <ArrowRight className="w-3 h-3 text-[#5BC0DE]" />
                       <span>Switch View</span>
                     </button>
                   )}
@@ -192,13 +192,13 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
                   {/* Standard Copy button */}
                   <button
                     onClick={() => copyToClipboard(code, idx)}
-                    className="flex items-center gap-1.5 text-[11px] text-slate-400 hover:text-slate-200 transition-colors bg-slate-800/80 hover:bg-slate-700 px-2 py-0.5 rounded cursor-pointer"
+                    className="flex items-center gap-1.5 text-[11px] text-slate-400 hover:text-slate-200 transition-colors bg-[#3A506B]/80 hover:bg-[#3A506B] px-2 py-0.5 rounded cursor-pointer"
                     title="Copy snippet"
                   >
                     {copiedIndex === idx ? (
                       <>
-                        <Check className="w-3 h-3 text-emerald-400" />
-                        <span className="text-emerald-400 font-medium">Copied</span>
+                        <Check className="w-3 h-3 text-[#5BC0DE]" />
+                        <span className="text-[#5BC0DE] font-medium">Copied</span>
                       </>
                     ) : (
                       <>
@@ -209,7 +209,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
                   </button>
                 </div>
               </div>
-              <pre className="p-3 overflow-x-auto text-slate-200 selection:bg-emerald-900/50">
+              <pre className="p-3 overflow-x-auto text-slate-200 selection:bg-[#3A506B]/50">
                 <code>{code}</code>
               </pre>
             </div>
@@ -234,7 +234,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
               }
               if (trimmed.startsWith('## ')) {
                 return (
-                  <h3 key={lineIdx} className="font-semibold text-emerald-400 text-base mt-4 mb-1">
+                  <h3 key={lineIdx} className="font-semibold text-[#5BC0DE] text-base mt-4 mb-1">
                     {parseInlineMarkdown(trimmed.slice(3))}
                   </h3>
                 );
@@ -261,7 +261,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
               if (numMatch) {
                 return (
                   <div key={lineIdx} className="flex items-start gap-2 ml-1 text-slate-300">
-                    <span className="text-emerald-400 font-mono text-xs">{numMatch[1]}.</span>
+                    <span className="text-[#5BC0DE] font-mono text-xs">{numMatch[1]}.</span>
                     <span>{parseInlineMarkdown(numMatch[2])}</span>
                   </div>
                 );
@@ -297,7 +297,7 @@ function parseInlineMarkdown(text: string): React.ReactNode[] {
       return (
         <code
           key={index}
-          className="font-mono text-xs bg-slate-800 text-emerald-300 px-1.5 py-0.5 rounded border border-slate-700/60"
+          className="font-mono text-xs bg-[#3A506B]/60 text-[#F4D6B0] px-1.5 py-0.5 rounded border border-[#3A506B]/60"
         >
           {part.slice(1, -1)}
         </code>
@@ -311,7 +311,7 @@ function parseInlineMarkdown(text: string): React.ReactNode[] {
           href={linkMatch[2]}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-emerald-400 underline hover:text-emerald-300"
+          className="text-[#5BC0DE] underline hover:text-[#F4D6B0]"
         >
           {linkMatch[1]}
         </a>

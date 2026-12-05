@@ -6,12 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FaultNova — Discover Failures. Build Resilience.</title>
     <meta name="description" content="FaultNova is an AI-powered autonomous software testing and verification platform." />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('faultnova_theme');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          document.documentElement.classList.remove('light', 'dark');
+          document.documentElement.classList.add(theme);
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
     <!-- Inter font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-[#0b0f17] text-slate-100 font-sans antialiased overflow-hidden select-none">
+  <body class="bg-[#0B132B] text-slate-100 font-sans antialiased overflow-hidden select-none">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

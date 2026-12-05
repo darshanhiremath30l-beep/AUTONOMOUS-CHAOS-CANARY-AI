@@ -24,9 +24,8 @@ export const FaultNovaLogo: React.FC<FaultNovaLogoProps> = ({
 
   return (
     <div className={`flex items-center gap-2 select-none shrink-0 ${className}`}>
-      {/* Abstract Emblem: Connected Node Signal + Central Nova Spark */}
       <div
-        className={`${dim.box} rounded-md bg-gradient-to-br from-emerald-950/60 to-slate-900 border border-emerald-500/40 flex items-center justify-center shadow-sm shadow-emerald-950/50 shrink-0 relative overflow-hidden group`}
+        className={`${dim.box} rounded-lg bg-gradient-to-br from-[#1C2541] to-[#0B132B] border border-[#5BC0DE]/45 flex items-center justify-center shadow-sm shadow-[#5BC0DE]/20 shrink-0 relative overflow-hidden group`}
       >
         <svg
           viewBox="0 0 32 32"
@@ -34,21 +33,18 @@ export const FaultNovaLogo: React.FC<FaultNovaLogoProps> = ({
           xmlns="http://www.w3.org/2000/svg"
           className={dim.icon}
         >
-          {/* Diagnostic Pulse Path */}
           <path
             d="M6 16h5l3-5 5 10 3-5h4"
-            stroke="#10B981"
+            stroke="#5BC0DE"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          {/* Signal Node */}
-          <circle cx="6" cy="16" r="1.5" fill="#34D399" />
-          <circle cx="26" cy="16" r="1.5" fill="#34D399" />
-          {/* Nova Burst Star */}
+          <circle cx="6" cy="16" r="1.5" fill="#D97706" />
+          <circle cx="26" cy="16" r="1.5" fill="#5BC0DE" />
           <path
             d="M16 6c0 3.5 1.5 5 5 5-3.5 0-5 1.5-5 5 0-3.5-1.5-5-5-5 3.5 0 5-1.5 5-5z"
-            fill="#34D399"
+            fill="#F4D6B0"
           />
           <circle cx="16" cy="11" r="1" fill="#FFFFFF" />
         </svg>
@@ -57,12 +53,12 @@ export const FaultNovaLogo: React.FC<FaultNovaLogoProps> = ({
       {showText && (
         <div className="flex flex-col">
           <span
-            className={`font-bold tracking-tight text-slate-100 ${dim.text} hover:text-emerald-400 transition-colors whitespace-nowrap leading-none`}
+            className={`font-bold tracking-tight text-slate-100 ${dim.text} hover:text-[#5BC0DE] transition-colors whitespace-nowrap leading-none`}
           >
-            Fault<span className="text-emerald-400">Nova</span>
+            Fault<span className="text-[#5BC0DE]">Nova</span>
           </span>
           {showTagline && (
-            <span className="text-[10px] text-slate-400 font-mono tracking-tight mt-0.5">
+            <span className="text-[10px] text-[#F4D6B0]/80 font-mono tracking-tight mt-0.5">
               Discover Failures. Build Resilience.
             </span>
           )}

@@ -22,3 +22,4 @@ class Project(Base, TimestampMixin):
     organization: Mapped["Organization"] = relationship("Organization", back_populates="projects")
     conversations: Mapped[List["ChatConversation"]] = relationship("ChatConversation", back_populates="project", cascade="all, delete-orphan")
     environments: Mapped[List["Environment"]] = relationship("Environment", back_populates="project", cascade="all, delete-orphan")
+    browser_sessions: Mapped[List["BrowserSession"]] = relationship("BrowserSession", back_populates="project", cascade="all, delete-orphan")

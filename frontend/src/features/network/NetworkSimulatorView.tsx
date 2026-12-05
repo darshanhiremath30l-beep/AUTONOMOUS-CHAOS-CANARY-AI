@@ -33,11 +33,11 @@ export const NetworkSimulatorView: React.FC = () => {
   ];
 
   return (
-    <div className="flex-1 h-full flex flex-col bg-[#0b0f17] p-6 overflow-y-auto select-none">
+    <div className="flex-1 h-full flex flex-col bg-[#0B132B] p-6 overflow-y-auto select-none">
       {/* Header */}
-      <div className="pb-4 border-b border-slate-800 flex items-center justify-between">
+      <div className="pb-4 border-b border-[#3A506B]/60 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+          <div className="w-9 h-9 rounded-xl bg-[#1C2541]/60 border border-[#5BC0DE]/30 flex items-center justify-center text-[#5BC0DE]">
             <Network className="w-5 h-5" />
           </div>
           <div>
@@ -53,7 +53,7 @@ export const NetworkSimulatorView: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsSettingsOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-200 text-xs font-medium transition-colors cursor-pointer"
           >
             <Settings className="w-3.5 h-3.5 text-slate-400" />
             <span>Target Settings</span>
@@ -62,17 +62,17 @@ export const NetworkSimulatorView: React.FC = () => {
       </div>
 
       {/* Target Notice */}
-      <div className="my-5 p-4 rounded-xl border border-slate-800 bg-[#0e1420] flex items-center justify-between text-xs">
+      <div className="my-5 p-4 rounded-xl border border-[#3A506B]/60 bg-[#1C2541] flex items-center justify-between text-xs">
         <div>
           <span className="text-slate-400">Authorized Testing Target: </span>
-          <span className="font-mono text-emerald-400 font-semibold">
+          <span className="font-mono text-[#5BC0DE] font-semibold">
             {activeProject?.target_url || 'http://localhost:3000'}
           </span>
           <div className="text-[11px] text-slate-500 mt-0.5">
             Fault injection operates exclusively within isolated Playwright Chromium sessions.
           </div>
         </div>
-        <div className="px-2.5 py-1 rounded-full bg-emerald-950/50 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono">
+        <div className="px-2.5 py-1 rounded-full bg-[#1C2541]/50 border border-[#5BC0DE]/30 text-[#5BC0DE] text-[11px] font-mono">
           SSRF Guard Active
         </div>
       </div>
@@ -89,11 +89,11 @@ export const NetworkSimulatorView: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="p-4 rounded-xl border border-slate-800/80 bg-[#0d121c] flex flex-col justify-between hover:border-slate-700 transition-colors"
+                className="p-4 rounded-xl border border-[#3A506B]/80 bg-[#1C2541] flex flex-col justify-between hover:border-[#3A506B] transition-colors"
               >
                 <div>
                   <div className="flex items-center gap-2 text-slate-200 font-medium text-xs mb-1.5">
-                    <Icon className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <Icon className="w-4 h-4 text-[#5BC0DE] shrink-0" />
                     <span>{p.title}</span>
                   </div>
                   <p className="text-[11px] text-slate-400 leading-relaxed">
@@ -101,9 +101,9 @@ export const NetworkSimulatorView: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-slate-800/60 flex items-center justify-between text-[10px] font-mono">
+                <div className="mt-3 pt-2 border-t border-[#3A506B]/60 flex items-center justify-between text-[10px] font-mono">
                   <span className="text-slate-500">Status</span>
-                  <span className="text-emerald-400 bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-500/20">
+                  <span className="text-[#5BC0DE] bg-[#1C2541]/40 px-2 py-0.5 rounded border border-[#5BC0DE]/20">
                     {p.status}
                   </span>
                 </div>
@@ -114,7 +114,7 @@ export const NetworkSimulatorView: React.FC = () => {
       </div>
 
       {/* Note */}
-      <div className="mt-6 p-4 rounded-xl border border-slate-800/60 bg-[#090d16] text-xs text-slate-400">
+      <div className="mt-6 p-4 rounded-xl border border-[#3A506B]/60 bg-[#0B132B] text-xs text-slate-400">
         <span className="font-semibold text-slate-300">Phase 7 Notice: </span>
         Full configurable duration scheduling and multi-fault profiles will execute in worker Playwright jobs. Quick testing triggers are active in the Live Canvas on the right.
       </div>

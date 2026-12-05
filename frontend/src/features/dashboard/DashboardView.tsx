@@ -43,10 +43,9 @@ export const DashboardView: React.FC = () => {
     fetchDashboardData();
   }, [fetchDashboardData]);
 
-  // When project changes, ensure environment selection is isolated or reset if not applicable
   const handleSelectProject = (projectId: string | undefined) => {
     setSelectedProjectId(projectId);
-    setSelectedEnvironmentId(undefined); // Reset environment filter when project changes to prevent stale data
+    setSelectedEnvironmentId(undefined);
   };
 
   const handleSelectEnvironment = (envId: string | undefined) => {
@@ -54,8 +53,7 @@ export const DashboardView: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 h-full overflow-y-auto bg-[#0b0f17] text-slate-100 p-6 space-y-6">
-      {/* Header with Project, Environment & Date Filters */}
+    <div className="flex-1 h-full overflow-y-auto fn-ambient-bg text-slate-100 p-6 space-y-6">
       <DashboardHeader
         projects={dashboardData?.projects || []}
         environments={dashboardData?.environments || []}
@@ -69,19 +67,18 @@ export const DashboardView: React.FC = () => {
         isLoading={isLoading}
       />
 
-      {/* Global Error Banner */}
       {error && (
-        <div className="p-4 rounded-xl border border-rose-500/40 bg-rose-950/30 text-rose-300 flex items-center justify-between">
+        <div className="p-4 rounded-2xl border border-[#D97706]/50 bg-[#1C2541]/90 text-[#F4D6B0] flex items-center justify-between shadow-lg">
           <div className="flex items-center gap-2.5">
-            <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
+            <AlertCircle className="w-5 h-5 text-[#D97706] shrink-0" />
             <div>
-              <p className="text-xs font-semibold text-rose-200">Dashboard Telemetry Error</p>
-              <p className="text-[11px] text-rose-300/80 mt-0.5">{error}</p>
+              <p className="text-xs font-semibold text-[#F4D6B0]">Dashboard Telemetry Error</p>
+              <p className="text-[11px] text-slate-300 mt-0.5">{error}</p>
             </div>
           </div>
           <button
             onClick={fetchDashboardData}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-900/60 hover:bg-rose-900 text-rose-200 text-xs font-medium transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#D97706] hover:bg-[#b86205] text-white text-xs font-medium transition-colors cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Retry</span>
@@ -89,14 +86,12 @@ export const DashboardView: React.FC = () => {
         </div>
       )}
 
-      {/* 1. Overview Statistics Cards */}
       <DashboardStatsCards
         stats={dashboardData?.stats}
         isLoading={isLoading && !dashboardData}
         error={error}
       />
 
-      {/* 2. Test Execution & Failure Analytics Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
           <ExecutionAnalyticsChart
@@ -113,7 +108,6 @@ export const DashboardView: React.FC = () => {
         </div>
       </div>
 
-      {/* 3. Projects, Environments & Recent Activity Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div>
           <ProjectsOverviewList
@@ -139,7 +133,6 @@ export const DashboardView: React.FC = () => {
         </div>
       </div>
 
-      {/* 4. Verification Coverage Matrix & Gemini Autonomous Insights */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-6">
         <div>
           <CoverageOverviewSection

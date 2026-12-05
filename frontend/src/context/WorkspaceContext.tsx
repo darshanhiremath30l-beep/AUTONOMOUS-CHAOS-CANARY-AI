@@ -12,10 +12,12 @@ import { processOpenedFolder, detectFileLanguage, IsolatedFile } from '../utils/
 export type NavItem = 'dashboard' | 'projects' | 'ide' | 'canvas' | 'network' | 'settings';
 export type IdeTab = 'explorer' | 'chat';
 export type TerminalTabType = 'problems' | 'output' | 'debug' | 'terminal' | 'ports' | 'comments';
+export type ThemeMode = 'dark' | 'light';
 
 const STORAGE_ACTIVE_PROJECT_ID = 'faultnova_active_project_id';
 const STORAGE_ACTIVE_ENV_ID = 'faultnova_active_env_id';
 const STORAGE_ACTIVE_NAV = 'faultnova_active_nav';
+const STORAGE_THEME = 'faultnova_theme';
 
 export interface Breakpoint {
   id: string;
@@ -35,6 +37,9 @@ export interface WorkspaceTask {
 }
 
 interface WorkspaceContextType {
+  theme: ThemeMode;
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
   activeNav: NavItem;
   setActiveNav: (nav: NavItem) => void;
   ideTab: IdeTab;
@@ -171,6 +176,31 @@ interface WorkspaceContextType {
 const WorkspaceContext = createContext<WorkspaceContextType | undefined>(undefined);
 
 export const WorkspaceProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const [theme, setThemeState] = useState<ThemeMode>(() => {
+    const saved = localStorage.getItem(STORAGE_THEME);
+    return saved === 'light' || saved === 'dark' ? saved : 'dark';
+  });
+
+  const setTheme = useCallback((next: ThemeMode) => {
+    setThemeState(next);
+    localStorage.setItem(STORAGE_THEME, next);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setThemeState((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(STORAGE_THEME, next);
+      return next;
+    });
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.remove('light', 'dark');
+    root.classList.add(theme);
+    root.setAttribute('data-theme', theme);
+  }, [theme]);
+
   const [activeNav, setActiveNavState] = useState<NavItem>(() => {
     const saved = localStorage.getItem(STORAGE_ACTIVE_NAV) as NavItem | null;
     return saved && ['dashboard', 'projects', 'ide', 'canvas', 'network', 'settings'].includes(saved) ? saved : 'dashboard';
@@ -1322,6 +1352,9 @@ export const WorkspaceProvider: React.FC<{ children: ReactNode }> = ({ children 
   return (
     <WorkspaceContext.Provider
       value={{
+        theme,
+        setTheme,
+        toggleTheme,
         activeNav,
         setActiveNav,
         ideTab,

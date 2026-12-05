@@ -1,29 +1,200 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #0b0f17;
-  --bg-secondary: #111827;
-  --bg-tertiary: #1f2937;
-  --border-color: #374151;
-  --accent-green: #10b981;
+  --bg-primary: #0B132B;
+  --bg-secondary: #1C2541;
+  --bg-tertiary: #3A506B;
+  --border-color: #3A506B;
+  --accent-cyan: #5BC0DE;
+  --accent-cream: #F4D6B0;
+  --accent-amber: #D97706;
+}
+
+html.light {
+  color-scheme: light;
+  --bg-primary: #F3F6FB;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #E2E8F0;
+  --border-color: #CBD5E1;
+  --accent-cyan: #0284C7;
+  --accent-cream: #1C2541;
+  --accent-amber: #B45309;
 }
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  background-color: #0b0f17;
-  color: #f3f4f6;
+  background-color: var(--bg-primary);
+  color: #F4D6B0;
   margin: 0;
   padding: 0;
   height: 100vh;
   width: 100vw;
   overflow: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.light body {
+  background-color: #F3F6FB;
+  color: #0B132B;
 }
 
 code, pre, .font-mono {
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Custom scrollbars for clean developer look */
+/* =========================================================================
+   Dark Mode: Dual-tone ambient navy backdrop (#0B132B / #D97706 / #5BC0DE)
+   ========================================================================= */
+.fn-ambient-bg {
+  background-color: #0B132B;
+  background-image:
+    radial-gradient(ellipse 42% 48% at 0% 24%, rgba(217, 119, 6, 0.16) 0%, rgba(217, 119, 6, 0) 72%),
+    radial-gradient(ellipse 45% 45% at 0% 78%, rgba(217, 119, 6, 0.14) 0%, rgba(217, 119, 6, 0) 70%),
+    radial-gradient(ellipse 46% 52% at 100% 26%, rgba(91, 192, 222, 0.16) 0%, rgba(91, 192, 222, 0) 72%),
+    radial-gradient(ellipse 42% 44% at 100% 78%, rgba(91, 192, 222, 0.14) 0%, rgba(91, 192, 222, 0) 70%),
+    linear-gradient(180deg, #0B132B 0%, #091024 100%);
+}
+
+/* Elevated capsule / glassmorphic surface */
+.fn-surface-card {
+  background: linear-gradient(180deg, rgba(28, 37, 65, 0.92) 0%, rgba(19, 29, 58, 0.92) 100%);
+  border: 1px solid rgba(58, 80, 107, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 214, 176, 0.08),
+    0 12px 28px -8px rgba(4, 8, 22, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+/* =========================================================================
+   Light Mode: Soft Daylight Ivory & Sky Surface (#F3F6FB / #FFFFFF / #0B132B)
+   ========================================================================= */
+html.light .fn-ambient-bg {
+  background-color: #F3F6FB;
+  background-image:
+    radial-gradient(ellipse 44% 48% at 0% 24%, rgba(217, 119, 6, 0.10) 0%, rgba(217, 119, 6, 0) 72%),
+    radial-gradient(ellipse 45% 45% at 0% 80%, rgba(244, 214, 176, 0.35) 0%, rgba(244, 214, 176, 0) 70%),
+    radial-gradient(ellipse 46% 52% at 100% 24%, rgba(91, 192, 222, 0.16) 0%, rgba(91, 192, 222, 0) 72%),
+    radial-gradient(ellipse 42% 44% at 100% 80%, rgba(91, 192, 222, 0.12) 0%, rgba(91, 192, 222, 0) 70%),
+    linear-gradient(180deg, #F8FAFC 0%, #EDF2F9 100%);
+  color: #0B132B;
+}
+
+html.light .fn-surface-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 253, 0.96) 100%);
+  border: 1px solid rgba(58, 80, 107, 0.20);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 26px -8px rgba(11, 19, 43, 0.10);
+  backdrop-filter: blur(12px);
+}
+
+/* Surface palette overrides under Light Mode */
+html.light [class*="bg-[#0B132B]"],
+html.light [class*="bg-[#070a10]"],
+html.light [class*="bg-[#070b12]"],
+html.light [class*="bg-[#0a0e16]"] {
+  background-color: rgba(241, 245, 251, 0.92) !important;
+}
+
+html.light [class*="bg-[#1C2541]"],
+html.light [class*="bg-[#10141e]"],
+html.light [class*="bg-[#121824]"],
+html.light [class*="bg-[#161c27]"],
+html.light [class*="bg-[#181818]"],
+html.light [class*="bg-[#1a1e28]"],
+html.light [class*="bg-[#1f2430]"],
+html.light [class*="bg-[#20232a]"],
+html.light [class*="bg-[#2d2d2d]"] {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+html.light [class*="bg-[#3A506B]"] {
+  background-color: #E2E8F0 !important;
+}
+
+html.light [class*="hover:bg-[#1C2541]"]:hover,
+html.light [class*="hover:bg-[#20232a]"]:hover,
+html.light [class*="hover:bg-[#2a2d2e]"]:hover,
+html.light [class*="hover:bg-[#2d2d2d]"]:hover {
+  background-color: #EEF2F8 !important;
+}
+
+html.light [class*="hover:bg-[#3A506B]"]:hover {
+  background-color: #CBD5E1 !important;
+}
+
+/* Borders under Light Mode */
+html.light [class*="border-[#3A506B]"],
+html.light [class*="border-[#2d2d2d]"] {
+  border-color: rgba(58, 80, 107, 0.22) !important;
+}
+
+html.light [class*="border-[#5BC0DE]"] {
+  border-color: rgba(2, 132, 199, 0.45) !important;
+}
+
+/* Typography hierarchy under Light Mode */
+html.light .text-slate-100,
+html.light .text-slate-200,
+html.light [class*="text-[#cccccc]"] {
+  color: #0B132B !important;
+}
+
+html.light .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.light .text-slate-400,
+html.light [class*="text-[#a0a0a0]"],
+html.light [class*="text-[#8c8c8c]"] {
+  color: #475569 !important;
+}
+
+html.light .text-slate-500,
+html.light .text-slate-600 {
+  color: #64748B !important;
+}
+
+html.light [class*="text-[#F4D6B0]"] {
+  color: #1C2541 !important;
+}
+
+html.light [class*="text-[#5BC0DE]"] {
+  color: #0284C7 !important;
+}
+
+html.light [class*="text-[#D97706]"] {
+  color: #B45309 !important;
+}
+
+html.light [class*="hover:text-slate-100"]:hover,
+html.light [class*="hover:text-slate-200"]:hover,
+html.light [class*="hover:text-[#F4D6B0]"]:hover {
+  color: #0B132B !important;
+}
+
+html.light [class*="hover:text-[#5BC0DE]"]:hover {
+  color: #0284C7 !important;
+}
+
+/* Preserve white/cream legibility inside filled amber CTA buttons in Light Mode */
+html.light [class*="from-[#D97706]"] .text-\[\#F4D6B0\],
+html.light [class*="bg-[#D97706]"] .text-\[\#F4D6B0\] {
+  color: #FEF3C7 !important;
+}
+
+html.light [class*="from-[#D97706]"],
+html.light [class*="bg-[#D97706]"] {
+  color: #FFFFFF !important;
+}
+
+/* Preserve readable terminal dark text contrast or light panel borders */
+html.light pre,
+html.light .bg-\[\#094771\]\/80 {
+  border-color: rgba(58, 80, 107, 0.22);
+}
+
+/* Custom scrollbars styled to theme */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -32,9 +203,16 @@ code, pre, .font-mono {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #374151;
-  border-radius: 3px;
+  background: #3A506B;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4b5563;
+  background: #5BC0DE;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #0284C7;
 }

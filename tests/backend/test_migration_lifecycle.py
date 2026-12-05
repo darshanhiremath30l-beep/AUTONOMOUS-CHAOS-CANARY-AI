@@ -26,6 +26,7 @@ def test_fresh_database_alembic_upgrade_downgrade():
         "environments",
         "chat_conversations",
         "chat_messages",
+        "browser_sessions",
         "alembic_version",
     }
     assert expected.issubset(set(tables)), f"Missing tables: {expected - set(tables)}"
@@ -69,6 +70,7 @@ def test_postgresql_dialect_migration_sql(capsys):
     assert "CREATE TABLE environments" in pg_sql
     assert "CREATE TABLE chat_conversations" in pg_sql
     assert "CREATE TABLE chat_messages" in pg_sql
+    assert "CREATE TABLE browser_sessions" in pg_sql
     assert "BOOLEAN DEFAULT true" in pg_sql
     assert "BOOLEAN DEFAULT false" in pg_sql
     assert "TIMESTAMP WITH TIME ZONE" in pg_sql

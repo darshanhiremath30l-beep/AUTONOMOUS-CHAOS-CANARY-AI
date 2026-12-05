@@ -11,6 +11,10 @@ def setup_database():
 
 def test_dashboard_overview_default():
     with TestClient(app) as client:
+        # Ensure at least the default workspace project exists on fresh databases
+        active_res = client.get("/api/v1/projects/active")
+        assert active_res.status_code == 200
+
         res = client.get("/api/v1/dashboard/overview")
         assert res.status_code == 200
         data = res.json()

@@ -91,11 +91,11 @@ export const ProjectCreateModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-[#0f172a] border border-slate-800 rounded-xl max-w-lg w-full shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+      <div className="bg-[#1C2541] border border-[#3A506B]/60 rounded-xl max-w-lg w-full shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#090d16]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#3A506B]/60 bg-[#0B132B]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <div className="w-8 h-8 rounded-lg bg-[#5BC0DE]/10 border border-[#5BC0DE]/20 flex items-center justify-center text-[#5BC0DE]">
               <Globe className="w-4 h-4" />
             </div>
             <div>
@@ -105,7 +105,7 @@ export const ProjectCreateModal: React.FC = () => {
           </div>
           <button
             onClick={() => setIsCreateProjectOpen(false)}
-            className="text-slate-400 hover:text-slate-200 p-1.5 rounded-lg hover:bg-slate-800/60 transition-colors"
+            className="text-slate-400 hover:text-slate-200 p-1.5 rounded-lg hover:bg-[#3A506B]/60 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -128,7 +128,7 @@ export const ProjectCreateModal: React.FC = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Acme Web App"
-              className="w-full bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 transition-colors"
+              className="w-full bg-[#1C2541]/90 border border-[#3A506B]/80 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-[#5BC0DE] transition-colors"
             />
           </div>
 
@@ -139,7 +139,7 @@ export const ProjectCreateModal: React.FC = () => {
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
               placeholder="e.g. acme-web-app (auto-generated if empty)"
-              className="w-full bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-2 text-sm text-slate-100 font-mono text-xs focus:outline-none focus:border-emerald-500 transition-colors"
+              className="w-full bg-[#1C2541]/90 border border-[#3A506B]/80 rounded-lg px-3 py-2 text-sm text-slate-100 font-mono text-xs focus:outline-none focus:border-[#5BC0DE] transition-colors"
             />
           </div>
 
@@ -150,7 +150,7 @@ export const ProjectCreateModal: React.FC = () => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="What does this project do?"
-              className="w-full bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 transition-colors resize-none"
+              className="w-full bg-[#1C2541]/90 border border-[#3A506B]/80 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-[#5BC0DE] transition-colors resize-none"
             />
           </div>
 
@@ -173,7 +173,7 @@ export const ProjectCreateModal: React.FC = () => {
                 }
               }}
               placeholder="http://localhost:3000"
-              className="w-full bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-2 text-sm text-slate-100 font-mono focus:outline-none focus:border-emerald-500 transition-colors"
+              className="w-full bg-[#1C2541]/90 border border-[#3A506B]/80 rounded-lg px-3 py-2 text-sm text-slate-100 font-mono focus:outline-none focus:border-[#5BC0DE] transition-colors"
             />
             <p className="text-[11px] text-slate-500 mt-1">
               Must be HTTP/HTTPS. Target domain is automatically authorized for testing.
@@ -189,7 +189,7 @@ export const ProjectCreateModal: React.FC = () => {
                 value={initialEnvName}
                 onChange={(e) => setInitialEnvName(e.target.value)}
                 placeholder="Development"
-                className="w-full bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-[#1C2541]/90 border border-[#3A506B]/80 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-[#5BC0DE]"
               />
             </div>
             <div>
@@ -197,7 +197,7 @@ export const ProjectCreateModal: React.FC = () => {
               <select
                 value={initialEnvType}
                 onChange={(e) => setInitialEnvType(e.target.value)}
-                className="w-full bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-[#1C2541]/90 border border-[#3A506B]/80 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-[#5BC0DE]"
               >
                 <option value="development">Development</option>
                 <option value="testing">Testing</option>
@@ -222,21 +222,21 @@ export const ProjectCreateModal: React.FC = () => {
                     handleAddDomain();
                   }
                 }}
-                className="flex-1 bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-1.5 text-xs text-slate-100 font-mono focus:outline-none focus:border-emerald-500"
+                className="flex-1 bg-[#1C2541]/90 border border-[#3A506B]/80 rounded-lg px-3 py-1.5 text-xs text-slate-100 font-mono focus:outline-none focus:border-[#5BC0DE]"
               />
               <button
                 type="button"
                 onClick={handleAddDomain}
-                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1 transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-200 text-xs font-medium flex items-center gap-1 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" /> Add
               </button>
             </div>
-            <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-1 bg-slate-900/50 rounded-lg border border-slate-800">
+            <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-1 bg-[#1C2541]/50 rounded-lg border border-[#3A506B]/60">
               {allowedDomains.map((domain) => (
                 <span
                   key={domain}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 border border-slate-700/60 text-xs text-slate-300 font-mono"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#3A506B]/60 border border-[#3A506B]/60 text-xs text-slate-300 font-mono"
                 >
                   {domain}
                   <button
@@ -252,18 +252,18 @@ export const ProjectCreateModal: React.FC = () => {
           </div>
 
           {/* Actions */}
-          <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-2.5">
+          <div className="pt-3 border-t border-[#3A506B]/60 flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={() => setIsCreateProjectOpen(false)}
-              className="px-4 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-800 text-slate-300 text-xs font-medium transition-colors"
+              className="px-4 py-2 rounded-lg bg-[#3A506B]/80 hover:bg-[#3A506B]/60 text-slate-300 text-xs font-medium transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium flex items-center gap-1.5 transition-colors disabled:opacity-50"
+              className="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium flex items-center gap-1.5 transition-colors disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

@@ -130,13 +130,13 @@ export const ProjectSettingsModal: React.FC = () => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-4 select-none">
       <div
-        className="w-full max-w-2xl rounded-2xl border border-slate-800 bg-[#0e1420] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-2xl rounded-2xl border border-[#3A506B]/60 bg-[#1C2541] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-800 bg-[#090d16] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-[#3A506B]/60 bg-[#0B132B] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div className="w-8 h-8 rounded-lg bg-[#1C2541]/60 border border-[#5BC0DE]/30 flex items-center justify-center text-[#5BC0DE]">
               <Settings className="w-4 h-4" />
             </div>
             <div>
@@ -151,7 +151,7 @@ export const ProjectSettingsModal: React.FC = () => {
 
           <button
             onClick={() => setIsSettingsOpen(false)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-[#3A506B]/60 transition-colors cursor-pointer"
             title="Close (Esc)"
           >
             <X className="w-4 h-4" />
@@ -160,8 +160,8 @@ export const ProjectSettingsModal: React.FC = () => {
 
         {/* Notifications */}
         {successMessage && (
-          <div className="mx-6 mt-4 p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
-            <Check className="w-4 h-4 shrink-0 text-emerald-400" />
+          <div className="mx-6 mt-4 p-3 rounded-xl bg-[#1C2541]/40 border border-[#5BC0DE]/40 text-[#F4D6B0] text-xs flex items-center gap-2">
+            <Check className="w-4 h-4 shrink-0 text-[#5BC0DE]" />
             <span>{successMessage}</span>
           </div>
         )}
@@ -194,7 +194,7 @@ export const ProjectSettingsModal: React.FC = () => {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. FaultNova Testing Target"
                   required
-                  className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-100 focus:outline-none focus:border-emerald-500 text-xs font-sans"
+                  className="w-full px-3 py-2 rounded-lg bg-[#1C2541] border border-[#3A506B]/80 text-slate-100 focus:outline-none focus:border-[#5BC0DE] text-xs font-sans"
                 />
               </div>
 
@@ -207,20 +207,20 @@ export const ProjectSettingsModal: React.FC = () => {
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Purpose of this testing environment..."
                   rows={2}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-100 focus:outline-none focus:border-emerald-500 text-xs font-sans resize-none"
+                  className="w-full px-3 py-2 rounded-lg bg-[#1C2541] border border-[#3A506B]/80 text-slate-100 focus:outline-none focus:border-[#5BC0DE] text-xs font-sans resize-none"
                 />
               </div>
             </div>
           </div>
 
           {/* Section 2: Target URL & Security Allowlist */}
-          <div className="space-y-3 pt-3 border-t border-slate-800">
+          <div className="space-y-3 pt-3 border-t border-[#3A506B]/60">
             <div className="flex items-center justify-between">
               <h3 className="text-[11px] font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                <Globe className="w-3.5 h-3.5 text-emerald-400" />
+                <Globe className="w-3.5 h-3.5 text-[#5BC0DE]" />
                 <span>Target Application Environment</span>
               </h3>
-              <span className="text-[10px] text-emerald-400/90 font-mono">SSRF Protected</span>
+              <span className="text-[10px] text-[#5BC0DE]/90 font-mono">SSRF Protected</span>
             </div>
 
             <div>
@@ -234,13 +234,13 @@ export const ProjectSettingsModal: React.FC = () => {
                   onChange={(e) => setTargetUrl(e.target.value)}
                   placeholder="http://localhost:3000"
                   required
-                  className="w-full pl-3 pr-24 py-2 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-100 focus:outline-none focus:border-emerald-500 text-xs font-mono"
+                  className="w-full pl-3 pr-24 py-2 rounded-lg bg-[#1C2541] border border-[#3A506B]/80 text-slate-100 focus:outline-none focus:border-[#5BC0DE] text-xs font-mono"
                 />
                 <a
                   href={targetUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] flex items-center gap-1"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-300 text-[10px] flex items-center gap-1"
                 >
                   <span>Test URL</span>
                   <ExternalLink className="w-2.5 h-2.5" />
@@ -268,26 +268,26 @@ export const ProjectSettingsModal: React.FC = () => {
                     }
                   }}
                   placeholder="Add domain (e.g. staging.example.com)..."
-                  className="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-100 focus:outline-none focus:border-emerald-500 text-xs font-mono"
+                  className="flex-1 px-3 py-1.5 rounded-lg bg-[#1C2541] border border-[#3A506B]/80 text-slate-100 focus:outline-none focus:border-[#5BC0DE] text-xs font-mono"
                 />
                 <button
                   type="button"
                   onClick={handleAddDomain}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-200 text-xs font-medium flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add</span>
                 </button>
               </div>
 
-              <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-1.5 rounded-lg bg-slate-950/60 border border-slate-800/80">
+              <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-1.5 rounded-lg bg-[#0B132B]/60 border border-[#3A506B]/80">
                 {allowedDomains.length === 0 ? (
                   <span className="text-[11px] text-slate-500 italic p-1">No custom domains added.</span>
                 ) : (
                   allowedDomains.map((domain) => (
                     <span
                       key={domain}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700 text-[11px] font-mono"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#3A506B]/60 text-slate-200 border border-[#3A506B] text-[11px] font-mono"
                     >
                       <span>{domain}</span>
                       <button
@@ -305,9 +305,9 @@ export const ProjectSettingsModal: React.FC = () => {
           </div>
 
           {/* Section 3: Verification Parameters */}
-          <div className="space-y-3 pt-3 border-t border-slate-800">
+          <div className="space-y-3 pt-3 border-t border-[#3A506B]/60">
             <h3 className="text-[11px] font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#5BC0DE]" />
               <span>Synchronization & Verification Engine</span>
             </h3>
 
@@ -321,7 +321,7 @@ export const ProjectSettingsModal: React.FC = () => {
                   value={apiPrefix}
                   onChange={(e) => setApiPrefix(e.target.value)}
                   placeholder="/api/v1"
-                  className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-100 focus:outline-none focus:border-emerald-500 text-xs font-mono"
+                  className="w-full px-3 py-2 rounded-lg bg-[#1C2541] border border-[#3A506B]/80 text-slate-100 focus:outline-none focus:border-[#5BC0DE] text-xs font-mono"
                 />
               </div>
 
@@ -334,7 +334,7 @@ export const ProjectSettingsModal: React.FC = () => {
                   value={authHeader}
                   onChange={(e) => setAuthHeader(e.target.value)}
                   placeholder="Bearer token or ApiKey..."
-                  className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-100 focus:outline-none focus:border-emerald-500 text-xs font-mono"
+                  className="w-full px-3 py-2 rounded-lg bg-[#1C2541] border border-[#3A506B]/80 text-slate-100 focus:outline-none focus:border-[#5BC0DE] text-xs font-mono"
                 />
               </div>
             </div>
@@ -344,7 +344,7 @@ export const ProjectSettingsModal: React.FC = () => {
                 type="checkbox"
                 checked={autoSyncCheck}
                 onChange={(e) => setAutoSyncCheck(e.target.checked)}
-                className="rounded border-slate-700 text-emerald-500 focus:ring-emerald-400"
+                className="rounded border-[#3A506B] text-[#5BC0DE] focus:ring-[#5BC0DE]"
               />
               <span className="font-medium">
                 Auto-evaluate browser/server consistency after network fault recovery
@@ -353,7 +353,7 @@ export const ProjectSettingsModal: React.FC = () => {
           </div>
 
           {/* Footer actions */}
-          <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
+          <div className="pt-4 border-t border-[#3A506B]/60 flex items-center justify-between">
             <div className="text-[11px] text-slate-500 font-mono">
               ID: {activeProject?.id || 'default'}
             </div>
@@ -362,7 +362,7 @@ export const ProjectSettingsModal: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsSettingsOpen(false)}
-                className="px-4 py-1.5 rounded-lg text-slate-300 hover:text-slate-100 hover:bg-slate-800 text-xs font-medium transition-colors cursor-pointer"
+                className="px-4 py-1.5 rounded-lg text-slate-300 hover:text-slate-100 hover:bg-[#3A506B]/60 text-xs font-medium transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -370,7 +370,7 @@ export const ProjectSettingsModal: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium disabled:opacity-50 transition-colors flex items-center gap-1.5 cursor-pointer shadow-md"
+                className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium disabled:opacity-50 transition-colors flex items-center gap-1.5 cursor-pointer shadow-md"
               >
                 {isSaving ? (
                   <>

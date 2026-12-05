@@ -9,7 +9,8 @@ from backend.app.core.errors import (
     custom_exception_handler,
     global_exception_handler
 )
-from backend.app.database.session import init_db
+from backend.app.database.session import verify_database_connection, verify_schema_ready
+from backend.app.modules.browser.service import browser_service
 from backend.app.api.v1.router import api_router
 from backend.app.websocket.router import router as ws_router
 
@@ -19,9 +20,12 @@ async def lifespan(app: FastAPI):
     # Startup
     setup_logging()
     logger.info(f"Starting {settings.APP_NAME} v{settings.APP_VERSION} ({settings.APP_ENV})")
-    init_db()
+    verify_database_connection()
+    verify_schema_ready()
+    browser_service.startup()
     yield
     # Shutdown
+    browser_service.shutdown()
     logger.info(f"Shutting down {settings.APP_NAME}")
 
 

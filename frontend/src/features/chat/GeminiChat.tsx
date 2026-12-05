@@ -241,12 +241,12 @@ export const GeminiChat: React.FC<GeminiChatProps> = ({ onClose, isDrawer = fals
   };
 
   return (
-    <div className="flex-1 h-full flex flex-col bg-[#0b0f17] overflow-hidden select-none">
+    <div className="flex-1 h-full flex flex-col bg-[#0B132B] overflow-hidden select-none">
       {/* Header matching screenshot */}
-      <div className="p-4 border-b border-slate-800/80 bg-[#0e1420] flex items-center justify-between shrink-0">
+      <div className="p-4 border-b border-[#3A506B]/80 bg-[#1C2541] flex items-center justify-between shrink-0">
         <div>
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-emerald-400" />
+            <Sparkles className="w-4 h-4 text-[#5BC0DE]" />
             <h2 className="font-semibold text-slate-100 text-sm tracking-tight">
               Gemini Assistant
             </h2>
@@ -259,14 +259,14 @@ export const GeminiChat: React.FC<GeminiChatProps> = ({ onClose, isDrawer = fals
         <div className="flex items-center gap-1.5">
           <button
             onClick={handleNewConversation}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-[#3A506B]/60 transition-colors cursor-pointer"
             title="Start new conversation"
           >
             <Plus className="w-4 h-4" />
           </button>
           <button
             onClick={handleClearMessages}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-[#3A506B]/60 transition-colors cursor-pointer"
             title="Clear current messages"
           >
             <Trash2 className="w-4 h-4" />
@@ -277,7 +277,7 @@ export const GeminiChat: React.FC<GeminiChatProps> = ({ onClose, isDrawer = fals
                 if (onClose) onClose();
                 else setIsGeminiDrawerOpen(false);
               }}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors cursor-pointer ml-1"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-[#3A506B]/60 transition-colors cursor-pointer ml-1"
               title="Close Assistant Drawer"
             >
               <X className="w-4 h-4" />
@@ -340,8 +340,8 @@ export const GeminiChat: React.FC<GeminiChatProps> = ({ onClose, isDrawer = fals
         {/* Live streaming bubble */}
         {isStreaming && (
           <div className="w-full">
-            <div className="rounded-xl border border-emerald-500/30 bg-[#121824]/90 p-3.5 shadow-sm">
-              <div className="flex items-center gap-1.5 font-semibold text-xs text-emerald-400 mb-2">
+            <div className="rounded-xl border border-[#5BC0DE]/30 bg-[#121824]/90 p-3.5 shadow-sm">
+              <div className="flex items-center gap-1.5 font-semibold text-xs text-[#5BC0DE] mb-2">
                 <Sparkles className="w-3.5 h-3.5 animate-spin" />
                 <span>Gemini (thinking...)</span>
               </div>
@@ -363,9 +363,9 @@ export const GeminiChat: React.FC<GeminiChatProps> = ({ onClose, isDrawer = fals
       </div>
 
       {/* Feature Direct Actions Bar */}
-      <div className="px-4 py-2 border-t border-slate-800/60 bg-[#0a0e16] flex items-center gap-1.5 overflow-x-auto text-[11px] shrink-0">
+      <div className="px-4 py-2 border-t border-[#3A506B]/60 bg-[#0a0e16] flex items-center gap-1.5 overflow-x-auto text-[11px] shrink-0">
         <span className="text-slate-500 font-mono text-[10px] uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1">
-          <Zap className="w-3 h-3 text-emerald-400" />
+          <Zap className="w-3 h-3 text-[#5BC0DE]" />
           <span>Actions:</span>
         </span>
 
@@ -414,10 +414,10 @@ export const GeminiChat: React.FC<GeminiChatProps> = ({ onClose, isDrawer = fals
             setActiveTerminalTab('terminal');
             runTerminalCommand('pytest');
           }}
-          className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-950/40 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800/50 whitespace-nowrap cursor-pointer transition-colors"
+          className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1C2541]/80 hover:bg-[#3A506B]/70 text-[#F4D6B0] border border-[#5BC0DE]/40 whitespace-nowrap cursor-pointer transition-colors"
           title="Run pytest verification test suite"
         >
-          <Play className="w-3 h-3 text-emerald-400 fill-emerald-400" />
+          <Play className="w-3 h-3 text-[#5BC0DE] fill-[#5BC0DE]" />
           <span>🧪 Pytest</span>
         </button>
 
@@ -445,7 +445,7 @@ export const GeminiChat: React.FC<GeminiChatProps> = ({ onClose, isDrawer = fals
       </div>
 
       {/* Bottom Input Area */}
-      <div className="p-4 border-t border-slate-800/80 bg-[#0e1420]/80 shrink-0">
+      <div className="p-4 border-t border-[#3A506B]/80 bg-[#1C2541]/80 shrink-0">
         <ChatInput
           onSendMessage={handleSendMessage}
           onStopGeneration={handleStopGeneration}

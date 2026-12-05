@@ -46,6 +46,8 @@ interface MenuItem {
 
 export const TopMenuBar: React.FC = () => {
   const {
+    theme,
+    toggleTheme,
     activeNav,
     setActiveNav,
     setIdeTab,
@@ -1108,6 +1110,10 @@ export const TopMenuBar: React.FC = () => {
         hasSubmenu: true,
         submenuItems: [
           {
+            label: theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme',
+            action: toggleTheme,
+          },
+          {
             label: 'Toggle Primary Side Bar',
             shortcut: 'Ctrl+B',
             action: () => { },
@@ -1700,7 +1706,7 @@ export const TopMenuBar: React.FC = () => {
               <button
                 onClick={() => handleMenuClick(key)}
                 onMouseEnter={() => handleMenuMouseEnter(key)}
-                className={`px-2 py-0.5 rounded text-slate-300 hover:text-white transition-colors cursor-pointer text-xs font-normal whitespace-nowrap ${isOpen ? 'bg-slate-800 text-white shadow-sm' : 'hover:bg-slate-800/60'
+                className={`px-2 py-0.5 rounded text-slate-300 hover:text-white transition-colors cursor-pointer text-xs font-normal whitespace-nowrap ${isOpen ? 'bg-[#3A506B]/60 text-white shadow-sm' : 'hover:bg-[#3A506B]/60'
                   }`}
               >
                 {key}
@@ -1708,7 +1714,7 @@ export const TopMenuBar: React.FC = () => {
 
               {isOpen && (
                 <div
-                  className={`absolute top-full left-0 mt-1 bg-[#1a1e28] border border-slate-700/80 rounded-md shadow-2xl py-1 z-50 animate-in fade-in zoom-in-95 duration-100 ${key === 'File' || key === 'Selection' || key === 'Go' || key === 'Run' || key === 'Terminal'
+                  className={`absolute top-full left-0 mt-1 bg-[#1a1e28] border border-[#3A506B]/80 rounded-md shadow-2xl py-1 z-50 animate-in fade-in zoom-in-95 duration-100 ${key === 'File' || key === 'Selection' || key === 'Go' || key === 'Run' || key === 'Terminal'
                     ? 'min-w-[310px]'
                     : key === 'Edit' || key === 'Help'
                       ? 'min-w-[280px]'
@@ -1717,7 +1723,7 @@ export const TopMenuBar: React.FC = () => {
                 >
                   {items.map((item, idx) => {
                     if (item.divider) {
-                      return <div key={idx} className="h-px bg-slate-800/80 my-1" />;
+                      return <div key={idx} className="h-px bg-[#3A506B]/80 my-1" />;
                     }
 
                     const isSubmenuOpen = activeSubmenu === item.label;
@@ -1743,19 +1749,19 @@ export const TopMenuBar: React.FC = () => {
                           }}
                           className={`w-full text-left px-3 py-1.5 flex items-center justify-between text-xs transition-colors ${item.disabled
                             ? 'opacity-35 cursor-not-allowed text-slate-500'
-                            : 'text-slate-300 hover:text-white hover:bg-slate-700/60 cursor-pointer group'
+                            : 'text-slate-300 hover:text-white hover:bg-[#3A506B]/60 cursor-pointer group'
                             }`}
                         >
                           <span className="flex items-center gap-2">
                             {/* Checkmark or Icon or indent space */}
                             {item.checked !== undefined ? (
                               item.checked ? (
-                                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                <Check className="w-3.5 h-3.5 text-[#5BC0DE]" />
                               ) : (
                                 <span className="w-3.5" />
                               )
                             ) : item.icon ? (
-                              <item.icon className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-400" />
+                              <item.icon className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#5BC0DE]" />
                             ) : null}
                             <span>{item.label}</span>
                           </span>
@@ -1774,10 +1780,10 @@ export const TopMenuBar: React.FC = () => {
 
                         {/* Nested Submenu */}
                         {item.hasSubmenu && isSubmenuOpen && item.submenuItems && (
-                          <div className="absolute left-full top-0 -ml-1 min-w-[210px] bg-[#1a1e28] border border-slate-700/80 rounded-md shadow-2xl py-1 z-50">
+                          <div className="absolute left-full top-0 -ml-1 min-w-[210px] bg-[#1a1e28] border border-[#3A506B]/80 rounded-md shadow-2xl py-1 z-50">
                             {item.submenuItems.map((sub, sIdx) => {
                               if (sub.divider) {
-                                return <div key={sIdx} className="h-px bg-slate-800/80 my-1" />;
+                                return <div key={sIdx} className="h-px bg-[#3A506B]/80 my-1" />;
                               }
                               return (
                                 <button
@@ -1786,7 +1792,7 @@ export const TopMenuBar: React.FC = () => {
                                   onClick={() => handleItemClick(sub)}
                                   className={`w-full text-left px-3 py-1.5 flex items-center justify-between text-xs transition-colors ${sub.disabled
                                     ? 'opacity-35 cursor-not-allowed text-slate-500'
-                                    : 'text-slate-300 hover:text-white hover:bg-slate-700/60 cursor-pointer group'
+                                    : 'text-slate-300 hover:text-white hover:bg-[#3A506B]/60 cursor-pointer group'
                                     }`}
                                 >
                                   <span>{sub.label}</span>
@@ -1815,17 +1821,17 @@ export const TopMenuBar: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
           <form
             onSubmit={handleCreateNewFile}
-            className="w-full max-w-md bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5"
+            className="w-full max-w-md bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5"
           >
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <FileCode className="w-4 h-4 text-emerald-400" />
+                <FileCode className="w-4 h-4 text-[#5BC0DE]" />
                 New File
               </h3>
               <button
                 type="button"
                 onClick={() => setShowNewFileModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1837,7 +1843,7 @@ export const TopMenuBar: React.FC = () => {
                 value={newFilePath}
                 onChange={(e) => setNewFilePath(e.target.value)}
                 placeholder="e.g. tests/test_new_scenario.py"
-                className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 text-xs font-mono focus:outline-hidden focus:border-emerald-500"
+                className="w-full px-3 py-2 rounded-lg bg-[#1C2541] border border-[#3A506B] text-slate-100 text-xs font-mono focus:outline-hidden focus:border-[#5BC0DE]"
                 autoFocus
               />
               <button
@@ -1846,9 +1852,9 @@ export const TopMenuBar: React.FC = () => {
                   setShowNewFileModal(false);
                   fileInputRef.current?.click();
                 }}
-                className="w-full px-3 py-2 rounded-lg bg-slate-900/80 border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-[#1C2541]/80 border border-[#3A506B] hover:bg-[#3A506B]/60 text-slate-300 text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <FolderPlus className="w-3.5 h-3.5 text-emerald-400" />
+                <FolderPlus className="w-3.5 h-3.5 text-[#5BC0DE]" />
                 <span>Or Open Existing File from Computer</span>
               </button>
             </div>
@@ -1856,13 +1862,13 @@ export const TopMenuBar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowNewFileModal(false)}
-                className="px-3 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs cursor-pointer"
+                className="px-3 py-1.5 rounded-lg border border-[#3A506B] hover:bg-[#3A506B]/60 text-slate-300 text-xs cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
               >
                 Create File
               </button>
@@ -1876,17 +1882,17 @@ export const TopMenuBar: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
           <form
             onSubmit={handleSaveAs}
-            className="w-full max-w-md bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5"
+            className="w-full max-w-md bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5"
           >
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Save className="w-4 h-4 text-emerald-400" />
+                <Save className="w-4 h-4 text-[#5BC0DE]" />
                 Save File As
               </h3>
               <button
                 type="button"
                 onClick={() => setShowSaveAsModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1898,7 +1904,7 @@ export const TopMenuBar: React.FC = () => {
                 value={saveAsPath}
                 onChange={(e) => setSaveAsPath(e.target.value)}
                 placeholder="e.g. backend/app/copy_of_module.py"
-                className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 text-xs font-mono focus:outline-hidden focus:border-emerald-500"
+                className="w-full px-3 py-2 rounded-lg bg-[#1C2541] border border-[#3A506B] text-slate-100 text-xs font-mono focus:outline-hidden focus:border-[#5BC0DE]"
                 autoFocus
               />
             </div>
@@ -1906,13 +1912,13 @@ export const TopMenuBar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowSaveAsModal(false)}
-                className="px-3 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs cursor-pointer"
+                className="px-3 py-1.5 rounded-lg border border-[#3A506B] hover:bg-[#3A506B]/60 text-slate-300 text-xs cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
               >
                 Save Copy
               </button>
@@ -1924,15 +1930,15 @@ export const TopMenuBar: React.FC = () => {
       {/* Open File Modal */}
       {showOpenFileModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-lg bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div className="w-full max-w-lg bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-3">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Search className="w-4 h-4 text-emerald-400" />
+                <Search className="w-4 h-4 text-[#5BC0DE]" />
                 Open File
               </h3>
               <button
                 onClick={() => setShowOpenFileModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1944,7 +1950,7 @@ export const TopMenuBar: React.FC = () => {
                 value={fileSearchQuery}
                 onChange={(e) => setFileSearchQuery(e.target.value)}
                 placeholder="Search file in workspace..."
-                className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 text-xs font-mono focus:outline-hidden focus:border-emerald-500"
+                className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-[#1C2541] border border-[#3A506B] text-slate-100 text-xs font-mono focus:outline-hidden focus:border-[#5BC0DE]"
                 autoFocus
               />
             </div>
@@ -1954,9 +1960,9 @@ export const TopMenuBar: React.FC = () => {
                 setShowOpenFileModal(false);
                 fileInputRef.current?.click();
               }}
-              className="w-full mb-3 px-3 py-2 rounded-lg bg-emerald-950/60 border border-emerald-500/40 hover:bg-emerald-900/60 text-emerald-300 text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-xs"
+              className="w-full mb-3 px-3 py-2 rounded-lg bg-[#1C2541]/60 border border-[#5BC0DE]/40 hover:bg-[#3A506B]/60 text-[#F4D6B0] text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-xs"
             >
-              <FolderPlus className="w-4 h-4 text-emerald-400" />
+              <FolderPlus className="w-4 h-4 text-[#5BC0DE]" />
               <span>Open from this Computer (Browse PC...)</span>
             </button>
             <div className="max-h-60 overflow-y-auto space-y-1">
@@ -1972,7 +1978,7 @@ export const TopMenuBar: React.FC = () => {
                       setActiveNav('ide');
                       setIdeTab('explorer');
                     }}
-                    className="w-full text-left px-3 py-1.5 rounded-md hover:bg-slate-800 text-xs font-mono text-slate-300 hover:text-emerald-400 flex items-center gap-2 cursor-pointer transition-colors"
+                    className="w-full text-left px-3 py-1.5 rounded-md hover:bg-[#3A506B]/60 text-xs font-mono text-slate-300 hover:text-[#5BC0DE] flex items-center gap-2 cursor-pointer transition-colors"
                   >
                     <File className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                     <span className="truncate">{filePath}</span>
@@ -1989,17 +1995,17 @@ export const TopMenuBar: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
           <form
             onSubmit={handleCreateNewFolder}
-            className="w-full max-w-md bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5"
+            className="w-full max-w-md bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5"
           >
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <FolderPlus className="w-4 h-4 text-emerald-400" />
+                <FolderPlus className="w-4 h-4 text-[#5BC0DE]" />
                 Add Folder to Workspace
               </h3>
               <button
                 type="button"
                 onClick={() => setShowNewFolderModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2011,7 +2017,7 @@ export const TopMenuBar: React.FC = () => {
                 value={newFolderPath}
                 onChange={(e) => setNewFolderPath(e.target.value)}
                 placeholder="e.g. backend/app/modules/custom_test"
-                className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 text-xs font-mono focus:outline-hidden focus:border-emerald-500"
+                className="w-full px-3 py-2 rounded-lg bg-[#1C2541] border border-[#3A506B] text-slate-100 text-xs font-mono focus:outline-hidden focus:border-[#5BC0DE]"
                 autoFocus
               />
             </div>
@@ -2019,13 +2025,13 @@ export const TopMenuBar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowNewFolderModal(false)}
-                className="px-3 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs cursor-pointer"
+                className="px-3 py-1.5 rounded-lg border border-[#3A506B] hover:bg-[#3A506B]/60 text-slate-300 text-xs cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
               >
                 Create Folder
               </button>
@@ -2037,10 +2043,10 @@ export const TopMenuBar: React.FC = () => {
       {/* Find and Replace in Files Modal */}
       {showFindInFilesModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-2xl bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5 flex flex-col max-h-[85vh]">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4 shrink-0">
+          <div className="w-full max-w-2xl bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5 flex flex-col max-h-[85vh]">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4 shrink-0">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Search className="w-4 h-4 text-emerald-400" />
+                <Search className="w-4 h-4 text-[#5BC0DE]" />
                 {isReplaceInFiles ? 'Replace in Files' : 'Find in Files'}
               </h3>
               <div className="flex items-center gap-2">
@@ -2048,15 +2054,15 @@ export const TopMenuBar: React.FC = () => {
                   type="button"
                   onClick={() => setIsReplaceInFiles((prev) => !prev)}
                   className={`text-xs px-2 py-0.5 rounded border transition-colors cursor-pointer ${isReplaceInFiles
-                    ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40'
-                    : 'text-slate-400 border-slate-700 hover:text-slate-200'
+                    ? 'bg-[#1C2541]/80 text-[#F4D6B0] border-[#5BC0DE]/40'
+                    : 'text-slate-400 border-[#3A506B] hover:text-slate-200'
                     }`}
                 >
                   {isReplaceInFiles ? 'Switch to Find Only' : 'Enable Replace Mode'}
                 </button>
                 <button
                   onClick={() => setShowFindInFilesModal(false)}
-                  className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                  className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2073,15 +2079,15 @@ export const TopMenuBar: React.FC = () => {
                     value={findFilesQuery}
                     onChange={(e) => setFindFilesQuery(e.target.value)}
                     placeholder="Search query in workspace (e.g. timeout, test_)..."
-                    className="w-full pl-9 pr-12 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 text-xs font-mono focus:outline-hidden focus:border-emerald-500"
+                    className="w-full pl-9 pr-12 py-1.5 rounded-lg bg-[#1C2541] border border-[#3A506B] text-slate-100 text-xs font-mono focus:outline-hidden focus:border-[#5BC0DE]"
                     autoFocus
                   />
                   <button
                     type="button"
                     onClick={() => setFindMatchCase((prev) => !prev)}
                     className={`absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded text-[10px] font-mono border transition-colors cursor-pointer ${findMatchCase
-                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
-                      : 'text-slate-500 border-slate-700 hover:text-slate-300'
+                      ? 'bg-[#5BC0DE]/20 text-[#F4D6B0] border-[#5BC0DE]/50'
+                      : 'text-slate-500 border-[#3A506B] hover:text-slate-300'
                       }`}
                     title="Match Case (Aa)"
                   >
@@ -2091,7 +2097,7 @@ export const TopMenuBar: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSearchingFiles || !findFilesQuery.trim()}
-                  className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white text-xs font-medium cursor-pointer transition-colors shrink-0"
+                  className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] disabled:opacity-40 text-white text-xs font-medium cursor-pointer transition-colors shrink-0"
                 >
                   {isSearchingFiles ? 'Searching...' : 'Find All'}
                 </button>
@@ -2104,7 +2110,7 @@ export const TopMenuBar: React.FC = () => {
                     value={replaceFilesQuery}
                     onChange={(e) => setReplaceFilesQuery(e.target.value)}
                     placeholder="Replacement text..."
-                    className="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 text-xs font-mono focus:outline-hidden focus:border-emerald-500"
+                    className="flex-1 px-3 py-1.5 rounded-lg bg-[#1C2541] border border-[#3A506B] text-slate-100 text-xs font-mono focus:outline-hidden focus:border-[#5BC0DE]"
                   />
                   <button
                     type="button"
@@ -2119,13 +2125,13 @@ export const TopMenuBar: React.FC = () => {
             </form>
 
             {searchSummaryMsg && (
-              <div className="text-[11px] font-mono text-emerald-400 mb-2 shrink-0">
+              <div className="text-[11px] font-mono text-[#5BC0DE] mb-2 shrink-0">
                 {searchSummaryMsg}
               </div>
             )}
 
             {/* Results List */}
-            <div className="flex-1 overflow-y-auto border border-slate-800 rounded-lg p-2 space-y-1 bg-slate-950/40">
+            <div className="flex-1 overflow-y-auto border border-[#3A506B]/60 rounded-lg p-2 space-y-1 bg-[#0B132B]/40">
               {findInFilesResults.length === 0 ? (
                 <div className="h-40 flex items-center justify-center text-xs text-slate-500">
                   {findFilesQuery ? 'No occurrences found.' : 'Enter a search term and press Find All (or Enter).'}
@@ -2140,14 +2146,14 @@ export const TopMenuBar: React.FC = () => {
                       setActiveNav('ide');
                       setIdeTab('explorer');
                     }}
-                    className="w-full text-left p-2 rounded hover:bg-slate-800/80 transition-colors flex flex-col gap-0.5 cursor-pointer group border border-transparent hover:border-slate-700"
+                    className="w-full text-left p-2 rounded hover:bg-[#3A506B]/80 transition-colors flex flex-col gap-0.5 cursor-pointer group border border-transparent hover:border-[#3A506B]"
                   >
                     <div className="flex items-center justify-between text-[11px] font-mono">
-                      <span className="text-emerald-400 font-medium group-hover:underline">
+                      <span className="text-[#5BC0DE] font-medium group-hover:underline">
                         {match.path}:{match.line_number}
                       </span>
                     </div>
-                    <div className="text-xs font-mono text-slate-300 truncate bg-slate-900/60 px-2 py-0.5 rounded border border-slate-800/60">
+                    <div className="text-xs font-mono text-slate-300 truncate bg-[#1C2541]/60 px-2 py-0.5 rounded border border-[#3A506B]/60">
                       {match.line_content}
                     </div>
                   </button>
@@ -2161,21 +2167,22 @@ export const TopMenuBar: React.FC = () => {
       {/* Command Palette Modal */}
       {showCommandPaletteModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 bg-black/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-xl bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-3 flex flex-col">
+          <div className="w-full max-w-xl bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-3 flex flex-col">
             <div className="relative mb-2">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400 font-mono text-xs font-bold">{'>'}</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#5BC0DE] font-mono text-xs font-bold">{'>'}</span>
               <input
                 type="text"
                 value={commandPaletteQuery}
                 onChange={(e) => setCommandPaletteQuery(e.target.value)}
                 placeholder="Type a command to execute..."
-                className="w-full pl-8 pr-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 text-xs font-mono focus:outline-hidden focus:border-emerald-500"
+                className="w-full pl-8 pr-3 py-2 rounded-lg bg-[#1C2541] border border-[#3A506B] text-slate-100 text-xs font-mono focus:outline-hidden focus:border-[#5BC0DE]"
                 autoFocus
               />
             </div>
             <div className="max-h-72 overflow-y-auto space-y-0.5">
               {[
                 { label: 'Canary: Run Backend Pytest Suite', shortcut: 'pytest', action: () => { setActiveNav('ide'); setIsTerminalOpen(true); setActiveTerminalTab('terminal'); runTerminalCommand('pytest'); } },
+                { label: `Appearance: Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Theme`, action: toggleTheme },
                 { label: 'View: Open Intelligence Dashboard', shortcut: 'Ctrl+Shift+D', action: () => setActiveNav('dashboard') },
                 { label: 'View: Toggle Bottom Terminal Drawer', shortcut: 'Ctrl+`', action: () => { setActiveNav('ide'); setIsTerminalOpen((prev) => !prev); } },
                 { label: 'View: Toggle Word Wrap', shortcut: 'Alt+Z', action: () => triggerEditorAction('toggleWordWrap') },
@@ -2209,11 +2216,11 @@ export const TopMenuBar: React.FC = () => {
                       setCommandPaletteQuery('');
                       cmd.action();
                     }}
-                    className="w-full text-left px-3 py-2 rounded-md hover:bg-slate-800 text-xs text-slate-200 hover:text-white flex items-center justify-between cursor-pointer transition-colors group"
+                    className="w-full text-left px-3 py-2 rounded-md hover:bg-[#3A506B]/60 text-xs text-slate-200 hover:text-white flex items-center justify-between cursor-pointer transition-colors group"
                   >
                     <span>{cmd.label}</span>
                     {cmd.shortcut && (
-                      <kbd className="px-2 py-0.5 rounded bg-slate-800/80 border border-slate-700 font-mono text-[10px] text-slate-400 group-hover:text-emerald-400">
+                      <kbd className="px-2 py-0.5 rounded bg-[#3A506B]/80 border border-[#3A506B] font-mono text-[10px] text-slate-400 group-hover:text-[#5BC0DE]">
                         {cmd.shortcut}
                       </kbd>
                     )}
@@ -2227,12 +2234,12 @@ export const TopMenuBar: React.FC = () => {
       {/* Open View Modal */}
       {showOpenViewModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-md bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+          <div className="w-full max-w-md bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-4">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-2 mb-3">
               <h3 className="text-xs font-semibold text-slate-100">Open View</h3>
               <button
                 onClick={() => setShowOpenViewModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -2254,7 +2261,7 @@ export const TopMenuBar: React.FC = () => {
                     if (view.tab) setIdeTab(view.tab as any);
                     if (view.terminal) setIsTerminalOpen(true);
                   }}
-                  className="w-full text-left px-3 py-2 rounded-md hover:bg-slate-800 text-xs text-slate-300 hover:text-emerald-400 flex items-center justify-between cursor-pointer transition-colors"
+                  className="w-full text-left px-3 py-2 rounded-md hover:bg-[#3A506B]/60 text-xs text-slate-300 hover:text-[#5BC0DE] flex items-center justify-between cursor-pointer transition-colors"
                 >
                   <span>{view.label}</span>
                 </button>
@@ -2267,22 +2274,22 @@ export const TopMenuBar: React.FC = () => {
       {/* Go to Line/Column Modal */}
       {showGotoLineModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-md bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-md bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <FileCode className="w-4 h-4 text-emerald-400" />
+                <FileCode className="w-4 h-4 text-[#5BC0DE]" />
                 Go to Line / Column
               </h3>
               <button
                 onClick={() => setShowGotoLineModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <form onSubmit={handleGotoLine}>
               <p className="text-xs text-slate-400 mb-2">
-                Type a line number between 1 and 10000 to navigate to (e.g. <span className="text-emerald-400 font-mono">42</span> or <span className="text-emerald-400 font-mono">42:5</span>):
+                Type a line number between 1 and 10000 to navigate to (e.g. <span className="text-[#5BC0DE] font-mono">42</span> or <span className="text-[#5BC0DE] font-mono">42:5</span>):
               </p>
               <div className="relative mb-4">
                 <input
@@ -2291,20 +2298,20 @@ export const TopMenuBar: React.FC = () => {
                   value={gotoLineInput}
                   onChange={(e) => setGotoLineInput(e.target.value)}
                   placeholder="e.g. 15 or 15:8"
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 text-xs font-mono focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 bg-[#1C2541] border border-[#3A506B] rounded-lg text-slate-200 text-xs font-mono focus:outline-none focus:border-[#5BC0DE]"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowGotoLineModal(false)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-300 text-xs font-medium cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer shadow-sm"
+                  className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer shadow-sm"
                 >
                   Go to Line
                 </button>
@@ -2317,15 +2324,15 @@ export const TopMenuBar: React.FC = () => {
       {/* Go to Symbol in Workspace Modal */}
       {showSymbolModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-xl bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-xl bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Search className="w-4 h-4 text-emerald-400" />
+                <Search className="w-4 h-4 text-[#5BC0DE]" />
                 Go to Symbol in Workspace
               </h3>
               <button
                 onClick={() => setShowSymbolModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2346,13 +2353,13 @@ export const TopMenuBar: React.FC = () => {
                     }
                   }}
                   placeholder="Type symbol name (function, class, variable, method)..."
-                  className="w-full pl-9 pr-24 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 text-xs font-mono focus:outline-none focus:border-emerald-500"
+                  className="w-full pl-9 pr-24 py-2 bg-[#1C2541] border border-[#3A506B] rounded-lg text-slate-200 text-xs font-mono focus:outline-none focus:border-[#5BC0DE]"
                 />
                 <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />
                 <button
                   type="button"
                   onClick={() => handleSearchSymbols()}
-                  className="absolute right-2 top-1.5 px-2.5 py-1 rounded bg-emerald-600/80 hover:bg-emerald-600 text-white text-[10px] font-medium cursor-pointer"
+                  className="absolute right-2 top-1.5 px-2.5 py-1 rounded bg-[#D97706]/80 hover:bg-[#D97706] text-white text-[10px] font-medium cursor-pointer"
                 >
                   {isSearchingSymbols ? 'Searching...' : 'Search'}
                 </button>
@@ -2378,28 +2385,28 @@ export const TopMenuBar: React.FC = () => {
                       setShowSymbolModal(false);
                       setActiveNav('ide');
                     }}
-                    className="w-full text-left p-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/50 transition-all cursor-pointer group"
+                    className="w-full text-left p-2.5 rounded-lg bg-[#1C2541]/60 hover:bg-[#3A506B]/90 border border-[#3A506B]/60 hover:border-[#5BC0DE]/50 transition-all cursor-pointer group"
                   >
                     <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1">
-                      <span className="font-mono text-emerald-400 font-medium group-hover:underline">
+                      <span className="font-mono text-[#5BC0DE] font-medium group-hover:underline">
                         {match.path}
                       </span>
-                      <span className="text-[10px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-400">
+                      <span className="text-[10px] bg-[#3A506B]/60 px-1.5 py-0.5 rounded text-slate-400">
                         Line {match.line_number}
                       </span>
                     </div>
-                    <div className="text-xs font-mono text-slate-300 truncate bg-slate-950/60 px-2 py-1 rounded">
+                    <div className="text-xs font-mono text-slate-300 truncate bg-[#0B132B]/60 px-2 py-1 rounded">
                       {match.line_content.trim()}
                     </div>
                   </button>
                 ))
               )}
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-800/80 flex justify-between items-center text-[11px] text-slate-500">
+            <div className="mt-4 pt-3 border-t border-[#3A506B]/80 flex justify-between items-center text-[11px] text-slate-500">
               <span>{symbolResults.length} match(es)</span>
               <button
                 onClick={() => setShowSymbolModal(false)}
-                className="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer"
+                className="px-3 py-1 rounded bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-300 text-xs font-medium cursor-pointer"
               >
                 Close
               </button>
@@ -2411,21 +2418,22 @@ export const TopMenuBar: React.FC = () => {
       {/* Command Palette Modal */}
       {showCommandPaletteModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 bg-black/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-xl bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-3 flex flex-col">
+          <div className="w-full max-w-xl bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-3 flex flex-col">
             <div className="relative mb-2">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400 font-mono text-xs font-bold">{'>'}</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#5BC0DE] font-mono text-xs font-bold">{'>'}</span>
               <input
                 type="text"
                 value={commandPaletteQuery}
                 onChange={(e) => setCommandPaletteQuery(e.target.value)}
                 placeholder="Type a command to execute..."
-                className="w-full pl-8 pr-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 text-xs font-mono focus:outline-hidden focus:border-emerald-500"
+                className="w-full pl-8 pr-3 py-2 rounded-lg bg-[#1C2541] border border-[#3A506B] text-slate-100 text-xs font-mono focus:outline-hidden focus:border-[#5BC0DE]"
                 autoFocus
               />
             </div>
             <div className="max-h-72 overflow-y-auto space-y-0.5">
               {[
                 { label: 'Canary: Run Backend Pytest Suite', shortcut: 'pytest', action: () => { setActiveNav('ide'); setIsTerminalOpen(true); setActiveTerminalTab('terminal'); runTerminalCommand('pytest'); } },
+                { label: `Appearance: Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Theme`, action: toggleTheme },
                 { label: 'View: Open Intelligence Dashboard', shortcut: 'Ctrl+Shift+D', action: () => setActiveNav('dashboard') },
                 { label: 'View: Toggle Bottom Terminal Drawer', shortcut: 'Ctrl+`', action: () => { setActiveNav('ide'); setIsTerminalOpen((prev) => !prev); } },
                 { label: 'View: Toggle Word Wrap', shortcut: 'Alt+Z', action: () => triggerEditorAction('toggleWordWrap') },
@@ -2459,11 +2467,11 @@ export const TopMenuBar: React.FC = () => {
                       setCommandPaletteQuery('');
                       cmd.action();
                     }}
-                    className="w-full text-left px-3 py-2 rounded-md hover:bg-slate-800 text-xs text-slate-200 hover:text-white flex items-center justify-between cursor-pointer transition-colors group"
+                    className="w-full text-left px-3 py-2 rounded-md hover:bg-[#3A506B]/60 text-xs text-slate-200 hover:text-white flex items-center justify-between cursor-pointer transition-colors group"
                   >
                     <span>{cmd.label}</span>
                     {cmd.shortcut && (
-                      <kbd className="px-2 py-0.5 rounded bg-slate-800/80 border border-slate-700 font-mono text-[10px] text-slate-400 group-hover:text-emerald-400">
+                      <kbd className="px-2 py-0.5 rounded bg-[#3A506B]/80 border border-[#3A506B] font-mono text-[10px] text-slate-400 group-hover:text-[#5BC0DE]">
                         {cmd.shortcut}
                       </kbd>
                     )}
@@ -2477,12 +2485,12 @@ export const TopMenuBar: React.FC = () => {
       {/* Open View Modal */}
       {showOpenViewModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-md bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+          <div className="w-full max-w-md bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-4">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-2 mb-3">
               <h3 className="text-xs font-semibold text-slate-100">Open View</h3>
               <button
                 onClick={() => setShowOpenViewModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -2504,7 +2512,7 @@ export const TopMenuBar: React.FC = () => {
                     if (view.tab) setIdeTab(view.tab as any);
                     if (view.terminal) setIsTerminalOpen(true);
                   }}
-                  className="w-full text-left px-3 py-2 rounded-md hover:bg-slate-800 text-xs text-slate-300 hover:text-emerald-400 flex items-center justify-between cursor-pointer transition-colors"
+                  className="w-full text-left px-3 py-2 rounded-md hover:bg-[#3A506B]/60 text-xs text-slate-300 hover:text-[#5BC0DE] flex items-center justify-between cursor-pointer transition-colors"
                 >
                   <span>{view.label}</span>
                 </button>
@@ -2517,22 +2525,22 @@ export const TopMenuBar: React.FC = () => {
       {/* Go to Line/Column Modal */}
       {showGotoLineModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-md bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-md bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <FileCode className="w-4 h-4 text-emerald-400" />
+                <FileCode className="w-4 h-4 text-[#5BC0DE]" />
                 Go to Line / Column
               </h3>
               <button
                 onClick={() => setShowGotoLineModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <form onSubmit={handleGotoLine}>
               <p className="text-xs text-slate-400 mb-2">
-                Type a line number between 1 and 10000 to navigate to (e.g. <span className="text-emerald-400 font-mono">42</span> or <span className="text-emerald-400 font-mono">42:5</span>):
+                Type a line number between 1 and 10000 to navigate to (e.g. <span className="text-[#5BC0DE] font-mono">42</span> or <span className="text-[#5BC0DE] font-mono">42:5</span>):
               </p>
               <div className="relative mb-4">
                 <input
@@ -2541,20 +2549,20 @@ export const TopMenuBar: React.FC = () => {
                   value={gotoLineInput}
                   onChange={(e) => setGotoLineInput(e.target.value)}
                   placeholder="e.g. 15 or 15:8"
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 text-xs font-mono focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 bg-[#1C2541] border border-[#3A506B] rounded-lg text-slate-200 text-xs font-mono focus:outline-none focus:border-[#5BC0DE]"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowGotoLineModal(false)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-300 text-xs font-medium cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer shadow-sm"
+                  className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer shadow-sm"
                 >
                   Go to Line
                 </button>
@@ -2567,15 +2575,15 @@ export const TopMenuBar: React.FC = () => {
       {/* Go to Symbol in Workspace Modal */}
       {showSymbolModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-xl bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-xl bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Search className="w-4 h-4 text-emerald-400" />
+                <Search className="w-4 h-4 text-[#5BC0DE]" />
                 Go to Symbol in Workspace
               </h3>
               <button
                 onClick={() => setShowSymbolModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2596,13 +2604,13 @@ export const TopMenuBar: React.FC = () => {
                     }
                   }}
                   placeholder="Type symbol name (function, class, variable, method)..."
-                  className="w-full pl-9 pr-24 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 text-xs font-mono focus:outline-none focus:border-emerald-500"
+                  className="w-full pl-9 pr-24 py-2 bg-[#1C2541] border border-[#3A506B] rounded-lg text-slate-200 text-xs font-mono focus:outline-none focus:border-[#5BC0DE]"
                 />
                 <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />
                 <button
                   type="button"
                   onClick={() => handleSearchSymbols()}
-                  className="absolute right-2 top-1.5 px-2.5 py-1 rounded bg-emerald-600/80 hover:bg-emerald-600 text-white text-[10px] font-medium cursor-pointer"
+                  className="absolute right-2 top-1.5 px-2.5 py-1 rounded bg-[#D97706]/80 hover:bg-[#D97706] text-white text-[10px] font-medium cursor-pointer"
                 >
                   {isSearchingSymbols ? 'Searching...' : 'Search'}
                 </button>
@@ -2628,28 +2636,28 @@ export const TopMenuBar: React.FC = () => {
                       setShowSymbolModal(false);
                       setActiveNav('ide');
                     }}
-                    className="w-full text-left p-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/50 transition-all cursor-pointer group"
+                    className="w-full text-left p-2.5 rounded-lg bg-[#1C2541]/60 hover:bg-[#3A506B]/90 border border-[#3A506B]/60 hover:border-[#5BC0DE]/50 transition-all cursor-pointer group"
                   >
                     <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1">
-                      <span className="font-mono text-emerald-400 font-medium group-hover:underline">
+                      <span className="font-mono text-[#5BC0DE] font-medium group-hover:underline">
                         {match.path}
                       </span>
-                      <span className="text-[10px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-400">
+                      <span className="text-[10px] bg-[#3A506B]/60 px-1.5 py-0.5 rounded text-slate-400">
                         Line {match.line_number}
                       </span>
                     </div>
-                    <div className="text-xs font-mono text-slate-300 truncate bg-slate-950/60 px-2 py-1 rounded">
+                    <div className="text-xs font-mono text-slate-300 truncate bg-[#0B132B]/60 px-2 py-1 rounded">
                       {match.line_content.trim()}
                     </div>
                   </button>
                 ))
               )}
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-800/80 flex justify-between items-center text-[11px] text-slate-500">
+            <div className="mt-4 pt-3 border-t border-[#3A506B]/80 flex justify-between items-center text-[11px] text-slate-500">
               <span>{symbolResults.length} match(es)</span>
               <button
                 onClick={() => setShowSymbolModal(false)}
-                className="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer"
+                className="px-3 py-1 rounded bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-300 text-xs font-medium cursor-pointer"
               >
                 Close
               </button>
@@ -2661,15 +2669,15 @@ export const TopMenuBar: React.FC = () => {
       {/* Run & Debug Configurations Modal */}
       {showAddConfigModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-lg bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-lg bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-emerald-400" />
+                <Sliders className="w-4 h-4 text-[#5BC0DE]" />
                 Select Launch & Debug Configuration
               </h3>
               <button
                 onClick={() => setShowAddConfigModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2728,21 +2736,21 @@ export const TopMenuBar: React.FC = () => {
                 <button
                   key={cfg.id}
                   onClick={cfg.action}
-                  className="w-full text-left p-3 rounded-lg bg-slate-900 hover:bg-slate-800/80 border border-slate-800 hover:border-emerald-500/50 transition-all cursor-pointer group"
+                  className="w-full text-left p-3 rounded-lg bg-[#1C2541] hover:bg-[#3A506B]/80 border border-[#3A506B]/60 hover:border-[#5BC0DE]/50 transition-all cursor-pointer group"
                 >
-                  <div className="flex items-center justify-between text-xs font-medium text-slate-200 group-hover:text-emerald-400 mb-1">
+                  <div className="flex items-center justify-between text-xs font-medium text-slate-200 group-hover:text-[#5BC0DE] mb-1">
                     <span>{cfg.name}</span>
-                    <Play className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 group-hover:text-emerald-400" />
+                    <Play className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 group-hover:text-[#5BC0DE]" />
                   </div>
                   <p className="text-[11px] text-slate-400 font-sans">{cfg.desc}</p>
                 </button>
               ))}
             </div>
-            <div className="flex justify-between items-center pt-3 border-t border-slate-800 text-xs text-slate-500">
+            <div className="flex justify-between items-center pt-3 border-t border-[#3A506B]/60 text-xs text-slate-500">
               <span>Config format: launch.json compatible</span>
               <button
                 onClick={() => setShowAddConfigModal(false)}
-                className="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer"
+                className="px-3 py-1 rounded bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-300 text-xs font-medium cursor-pointer"
               >
                 Close
               </button>
@@ -2754,8 +2762,8 @@ export const TopMenuBar: React.FC = () => {
       {/* Breakpoint Configuration Modal (Conditional, Logpoint, Function) */}
       {showBpModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-md bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-md bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
                 <CircleDot className="w-4 h-4 text-rose-500" />
                 {bpType === 'conditional'
@@ -2766,7 +2774,7 @@ export const TopMenuBar: React.FC = () => {
               </h3>
               <button
                 onClick={() => setShowBpModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2794,7 +2802,7 @@ export const TopMenuBar: React.FC = () => {
                   value={bpLineInput}
                   onChange={(e) => setBpLineInput(e.target.value)}
                   placeholder="e.g. 25"
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 text-xs font-mono focus:outline-none focus:border-rose-500"
+                  className="w-full px-3 py-2 bg-[#1C2541] border border-[#3A506B] rounded-lg text-slate-200 text-xs font-mono focus:outline-none focus:border-rose-500"
                 />
               </div>
               <div className="mb-4">
@@ -2816,14 +2824,14 @@ export const TopMenuBar: React.FC = () => {
                         ? 'e.g. Request received from {client_ip}'
                         : 'e.g. execute_canary_test'
                   }
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 text-xs font-mono focus:outline-none focus:border-rose-500"
+                  className="w-full px-3 py-2 bg-[#1C2541] border border-[#3A506B] rounded-lg text-slate-200 text-xs font-mono focus:outline-none focus:border-rose-500"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowBpModal(false)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-300 text-xs font-medium cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -2842,15 +2850,15 @@ export const TopMenuBar: React.FC = () => {
       {/* Install Additional Debuggers Modal */}
       {showInstallDebuggersModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-lg bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-lg bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Bug className="w-4 h-4 text-emerald-400" />
+                <Bug className="w-4 h-4 text-[#5BC0DE]" />
                 Installed & Available Debuggers
               </h3>
               <button
                 onClick={() => setShowInstallDebuggersModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2887,7 +2895,7 @@ export const TopMenuBar: React.FC = () => {
               ].map((dbg, dIdx) => (
                 <div
                   key={dIdx}
-                  className="p-3 bg-slate-900 border border-slate-800 rounded-lg flex items-start justify-between gap-3"
+                  className="p-3 bg-[#1C2541] border border-[#3A506B]/60 rounded-lg flex items-start justify-between gap-3"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-1">
@@ -2898,8 +2906,8 @@ export const TopMenuBar: React.FC = () => {
                   </div>
                   <span
                     className={`text-[10px] px-2 py-0.5 rounded font-medium whitespace-nowrap ${dbg.status === 'Active'
-                      ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                      : 'bg-slate-800 text-slate-400'
+                      ? 'bg-[#5BC0DE]/10 text-[#5BC0DE] border border-[#5BC0DE]/20'
+                      : 'bg-[#3A506B]/60 text-slate-400'
                       }`}
                   >
                     {dbg.status}
@@ -2910,7 +2918,7 @@ export const TopMenuBar: React.FC = () => {
             <div className="flex justify-end">
               <button
                 onClick={() => setShowInstallDebuggersModal(false)}
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
               >
                 Done
               </button>
@@ -2922,15 +2930,15 @@ export const TopMenuBar: React.FC = () => {
       {/* Run Task Modal */}
       {showRunTaskModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-lg bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-lg bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-emerald-400" />
+                <Terminal className="w-4 h-4 text-[#5BC0DE]" />
                 Select Task to Run
               </h3>
               <button
                 onClick={() => setShowRunTaskModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2974,26 +2982,26 @@ export const TopMenuBar: React.FC = () => {
                     setShowRunTaskModal(false);
                     runTask(task.name, task.command);
                   }}
-                  className="w-full text-left p-3 rounded-lg bg-slate-900 hover:bg-slate-800/80 border border-slate-800 hover:border-emerald-500/50 transition-all cursor-pointer group"
+                  className="w-full text-left p-3 rounded-lg bg-[#1C2541] hover:bg-[#3A506B]/80 border border-[#3A506B]/60 hover:border-[#5BC0DE]/50 transition-all cursor-pointer group"
                 >
-                  <div className="flex items-center justify-between text-xs font-medium text-slate-200 group-hover:text-emerald-400 mb-1">
+                  <div className="flex items-center justify-between text-xs font-medium text-slate-200 group-hover:text-[#5BC0DE] mb-1">
                     <span className="font-mono">{task.name}</span>
-                    <Play className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 group-hover:text-emerald-400" />
+                    <Play className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 group-hover:text-[#5BC0DE]" />
                   </div>
                   <div className="flex items-center justify-between">
                     <p className="text-[11px] text-slate-400">{task.desc}</p>
-                    <span className="text-[10px] font-mono text-emerald-400 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800/80">
+                    <span className="text-[10px] font-mono text-[#5BC0DE] bg-[#0B132B] px-1.5 py-0.5 rounded border border-[#3A506B]/80">
                       {task.command}
                     </span>
                   </div>
                 </button>
               ))}
             </div>
-            <div className="flex justify-between items-center pt-3 border-t border-slate-800 text-xs text-slate-500">
+            <div className="flex justify-between items-center pt-3 border-t border-[#3A506B]/60 text-xs text-slate-500">
               <span>Configured from tasks.json</span>
               <button
                 onClick={() => setShowRunTaskModal(false)}
-                className="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer"
+                className="px-3 py-1 rounded bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-300 text-xs font-medium cursor-pointer"
               >
                 Close
               </button>
@@ -3005,15 +3013,15 @@ export const TopMenuBar: React.FC = () => {
       {/* Show Running Tasks Modal */}
       {showRunningTasksModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-lg bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-lg bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-emerald-400" />
+                <Terminal className="w-4 h-4 text-[#5BC0DE]" />
                 Running Terminal Tasks ({runningTasks.length})
               </h3>
               <button
                 onClick={() => setShowRunningTasksModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -3027,11 +3035,11 @@ export const TopMenuBar: React.FC = () => {
                 runningTasks.map((t) => (
                   <div
                     key={t.id}
-                    className="p-3 bg-slate-900 border border-slate-800 rounded-lg flex items-center justify-between"
+                    className="p-3 bg-[#1C2541] border border-[#3A506B]/60 rounded-lg flex items-center justify-between"
                   >
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        <span className="w-2 h-2 rounded-full bg-[#5BC0DE] animate-pulse" />
                         <span className="text-xs font-mono font-medium text-slate-200">{t.name}</span>
                         <span className="text-[10px] text-slate-500">Started {t.startedAt}</span>
                       </div>
@@ -3040,7 +3048,7 @@ export const TopMenuBar: React.FC = () => {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => restartTask(t.id)}
-                        className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] cursor-pointer"
+                        className="px-2 py-1 rounded bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-300 text-[10px] cursor-pointer"
                         title="Restart task"
                       >
                         Restart
@@ -3057,10 +3065,10 @@ export const TopMenuBar: React.FC = () => {
                 ))
               )}
             </div>
-            <div className="flex justify-end pt-3 border-t border-slate-800">
+            <div className="flex justify-end pt-3 border-t border-[#3A506B]/60">
               <button
                 onClick={() => setShowRunningTasksModal(false)}
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
               >
                 Done
               </button>
@@ -3072,15 +3080,15 @@ export const TopMenuBar: React.FC = () => {
       {/* Configure Tasks Modal */}
       {showConfigureTasksModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-lg bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-lg bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-emerald-400" />
+                <Sliders className="w-4 h-4 text-[#5BC0DE]" />
                 Configure Tasks (tasks.json)
               </h3>
               <button
                 onClick={() => setShowConfigureTasksModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -3104,19 +3112,19 @@ export const TopMenuBar: React.FC = () => {
                     setActiveTerminalTab('terminal');
                     addTerminalOutput(`[TASKS] Scaffolding template: ${template.name}... Configured.`);
                   }}
-                  className="w-full text-left p-2.5 rounded-lg bg-slate-900 hover:bg-slate-800/80 border border-slate-800 hover:border-emerald-500/50 transition-all cursor-pointer group"
+                  className="w-full text-left p-2.5 rounded-lg bg-[#1C2541] hover:bg-[#3A506B]/80 border border-[#3A506B]/60 hover:border-[#5BC0DE]/50 transition-all cursor-pointer group"
                 >
-                  <div className="text-xs font-medium text-slate-200 group-hover:text-emerald-400 mb-0.5">
+                  <div className="text-xs font-medium text-slate-200 group-hover:text-[#5BC0DE] mb-0.5">
                     {template.name}
                   </div>
                   <div className="text-[11px] text-slate-400">{template.desc}</div>
                 </button>
               ))}
             </div>
-            <div className="flex justify-end pt-3 border-t border-slate-800">
+            <div className="flex justify-end pt-3 border-t border-[#3A506B]/60">
               <button
                 onClick={() => setShowConfigureTasksModal(false)}
-                className="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer"
+                className="px-3 py-1 rounded bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-300 text-xs font-medium cursor-pointer"
               >
                 Close
               </button>
@@ -3128,15 +3136,15 @@ export const TopMenuBar: React.FC = () => {
       {/* Configure Default Build Task Modal */}
       {showConfigureBuildTaskModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-md bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-md bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-emerald-400" />
+                <Sliders className="w-4 h-4 text-[#5BC0DE]" />
                 Select Default Build Task (Ctrl+Shift+B)
               </h3>
               <button
                 onClick={() => setShowConfigureBuildTaskModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -3156,26 +3164,26 @@ export const TopMenuBar: React.FC = () => {
                     setActiveTerminalTab('terminal');
                     addTerminalOutput(`[BUILD] Set "${bTask.name}" as default build task (Ctrl+Shift+B).`);
                   }}
-                  className="w-full text-left p-3 rounded-lg bg-slate-900 hover:bg-slate-800/80 border border-slate-800 hover:border-emerald-500/50 transition-all cursor-pointer flex items-center justify-between group"
+                  className="w-full text-left p-3 rounded-lg bg-[#1C2541] hover:bg-[#3A506B]/80 border border-[#3A506B]/60 hover:border-[#5BC0DE]/50 transition-all cursor-pointer flex items-center justify-between group"
                 >
                   <div>
-                    <div className="text-xs font-medium text-slate-200 group-hover:text-emerald-400 mb-0.5">
+                    <div className="text-xs font-medium text-slate-200 group-hover:text-[#5BC0DE] mb-0.5">
                       {bTask.name}
                     </div>
                     <div className="text-[10px] font-mono text-slate-400">{bTask.cmd}</div>
                   </div>
                   {bTask.isDefault && (
-                    <span className="text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded">
+                    <span className="text-[10px] bg-[#5BC0DE]/10 text-[#5BC0DE] border border-[#5BC0DE]/20 px-2 py-0.5 rounded">
                       Default
                     </span>
                   )}
                 </button>
               ))}
             </div>
-            <div className="flex justify-end pt-3 border-t border-slate-800">
+            <div className="flex justify-end pt-3 border-t border-[#3A506B]/60">
               <button
                 onClick={() => setShowConfigureBuildTaskModal(false)}
-                className="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer"
+                className="px-3 py-1 rounded bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-300 text-xs font-medium cursor-pointer"
               >
                 Close
               </button>
@@ -3187,57 +3195,57 @@ export const TopMenuBar: React.FC = () => {
       {/* Keyboard Shortcuts Modal */}
       {showShortcutsModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-md bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-5">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-md bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-5">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Keyboard className="w-4 h-4 text-emerald-400" />
+                <Keyboard className="w-4 h-4 text-[#5BC0DE]" />
                 Keyboard Shortcuts
               </h3>
               <button
                 onClick={() => setShowShortcutsModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="space-y-2 text-xs">
-              <div className="flex justify-between py-1 border-b border-slate-800/60">
+              <div className="flex justify-between py-1 border-b border-[#3A506B]/60">
                 <span className="text-slate-300">New Text File</span>
-                <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[10px] text-emerald-400">Ctrl+N</kbd>
+                <kbd className="px-2 py-0.5 rounded bg-[#3A506B]/60 border border-[#3A506B] font-mono text-[10px] text-[#5BC0DE]">Ctrl+N</kbd>
               </div>
-              <div className="flex justify-between py-1 border-b border-slate-800/60">
+              <div className="flex justify-between py-1 border-b border-[#3A506B]/60">
                 <span className="text-slate-300">Open File</span>
-                <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[10px] text-emerald-400">Ctrl+O</kbd>
+                <kbd className="px-2 py-0.5 rounded bg-[#3A506B]/60 border border-[#3A506B] font-mono text-[10px] text-[#5BC0DE]">Ctrl+O</kbd>
               </div>
-              <div className="flex justify-between py-1 border-b border-slate-800/60">
+              <div className="flex justify-between py-1 border-b border-[#3A506B]/60">
                 <span className="text-slate-300">Save active file</span>
-                <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[10px] text-emerald-400">Ctrl+S</kbd>
+                <kbd className="px-2 py-0.5 rounded bg-[#3A506B]/60 border border-[#3A506B] font-mono text-[10px] text-[#5BC0DE]">Ctrl+S</kbd>
               </div>
-              <div className="flex justify-between py-1 border-b border-slate-800/60">
+              <div className="flex justify-between py-1 border-b border-[#3A506B]/60">
                 <span className="text-slate-300">Save As</span>
-                <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[10px] text-emerald-400">Ctrl+Shift+S</kbd>
+                <kbd className="px-2 py-0.5 rounded bg-[#3A506B]/60 border border-[#3A506B] font-mono text-[10px] text-[#5BC0DE]">Ctrl+Shift+S</kbd>
               </div>
-              <div className="flex justify-between py-1 border-b border-slate-800/60">
+              <div className="flex justify-between py-1 border-b border-[#3A506B]/60">
                 <span className="text-slate-300">Save All Files</span>
-                <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[10px] text-emerald-400">Ctrl+K S</kbd>
+                <kbd className="px-2 py-0.5 rounded bg-[#3A506B]/60 border border-[#3A506B] font-mono text-[10px] text-[#5BC0DE]">Ctrl+K S</kbd>
               </div>
-              <div className="flex justify-between py-1 border-b border-slate-800/60">
+              <div className="flex justify-between py-1 border-b border-[#3A506B]/60">
                 <span className="text-slate-300">Close active editor</span>
-                <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[10px] text-emerald-400">Ctrl+F4</kbd>
+                <kbd className="px-2 py-0.5 rounded bg-[#3A506B]/60 border border-[#3A506B] font-mono text-[10px] text-[#5BC0DE]">Ctrl+F4</kbd>
               </div>
-              <div className="flex justify-between py-1 border-b border-slate-800/60">
+              <div className="flex justify-between py-1 border-b border-[#3A506B]/60">
                 <span className="text-slate-300">Close Folder</span>
-                <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[10px] text-emerald-400">Ctrl+K F</kbd>
+                <kbd className="px-2 py-0.5 rounded bg-[#3A506B]/60 border border-[#3A506B] font-mono text-[10px] text-[#5BC0DE]">Ctrl+K F</kbd>
               </div>
-              <div className="flex justify-between py-1 border-b border-slate-800/60">
+              <div className="flex justify-between py-1 border-b border-[#3A506B]/60">
                 <span className="text-slate-300">Toggle bottom terminal</span>
-                <kbd className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[10px] text-emerald-400">Ctrl+`</kbd>
+                <kbd className="px-2 py-0.5 rounded bg-[#3A506B]/60 border border-[#3A506B] font-mono text-[10px] text-[#5BC0DE]">Ctrl+`</kbd>
               </div>
             </div>
             <div className="mt-5 flex justify-end">
               <button
                 onClick={() => setShowShortcutsModal(false)}
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
               >
                 Close
               </button>
@@ -3249,15 +3257,15 @@ export const TopMenuBar: React.FC = () => {
       {/* About Modal */}
       {showAboutModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-lg bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-6">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-lg bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-6">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-emerald-400" />
+                <Sparkles className="w-4 h-4 text-[#5BC0DE]" />
                 FaultNova
               </h3>
               <button
                 onClick={() => setShowAboutModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -3265,16 +3273,16 @@ export const TopMenuBar: React.FC = () => {
             <p className="text-xs text-slate-300 leading-relaxed mb-3">
               FaultNova combines AI-powered autonomous browser testing, network failure simulation, synchronization verification, and a developer IDE with built-in Monaco Editor and Gemini Assistant.
             </p>
-            <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg text-xs space-y-1 font-mono text-slate-400 mb-4">
-              <div>Version: <span className="text-emerald-400">1.0.0</span></div>
-              <div>Gemini Model: <span className="text-emerald-400">{chatStatus?.model || 'gemini-3.5-flash-lite'}</span></div>
-              <div>Backend Status: <span className="text-emerald-400">Connected</span></div>
+            <div className="p-3 bg-[#1C2541] border border-[#3A506B]/60 rounded-lg text-xs space-y-1 font-mono text-slate-400 mb-4">
+              <div>Version: <span className="text-[#5BC0DE]">1.0.0</span></div>
+              <div>Gemini Model: <span className="text-[#5BC0DE]">{chatStatus?.model || 'gemini-3.5-flash-lite'}</span></div>
+              <div>Backend Status: <span className="text-[#5BC0DE]">Connected</span></div>
               <div>Stack: <span className="text-slate-300">FastAPI, SQLAlchemy 2, React 19, Monaco Editor</span></div>
             </div>
             <div className="flex justify-end">
               <button
                 onClick={() => setShowAboutModal(false)}
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
               >
                 Done
               </button>
@@ -3286,15 +3294,15 @@ export const TopMenuBar: React.FC = () => {
       {/* Welcome Modal */}
       {showWelcomeModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-2xl bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-2xl bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-emerald-400" />
+                <Sparkles className="w-4 h-4 text-[#5BC0DE]" />
                 Welcome to FaultNova
               </h3>
               <button
                 onClick={() => setShowWelcomeModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -3342,20 +3350,20 @@ export const TopMenuBar: React.FC = () => {
                 <button
                   key={idx}
                   onClick={card.action}
-                  className="text-left p-3 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-slate-800/80 transition-all cursor-pointer group"
+                  className="text-left p-3 rounded-lg bg-[#1C2541] border border-[#3A506B]/60 hover:border-[#5BC0DE]/50 hover:bg-[#3A506B]/80 transition-all cursor-pointer group"
                 >
-                  <div className="text-xs font-medium text-slate-200 group-hover:text-emerald-400 mb-1">
+                  <div className="text-xs font-medium text-slate-200 group-hover:text-[#5BC0DE] mb-1">
                     {card.title}
                   </div>
                   <div className="text-[11px] text-slate-400 leading-relaxed">{card.desc}</div>
                 </button>
               ))}
             </div>
-            <div className="flex justify-between items-center pt-3 border-t border-slate-800 text-xs text-slate-500">
+            <div className="flex justify-between items-center pt-3 border-t border-[#3A506B]/60 text-xs text-slate-500">
               <span>Quick open: Ctrl+P | Command palette: Ctrl+Shift+P</span>
               <button
                 onClick={() => setShowWelcomeModal(false)}
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
               >
                 Get Started
               </button>
@@ -3367,49 +3375,49 @@ export const TopMenuBar: React.FC = () => {
       {/* Editor Playground Modal */}
       {showPlaygroundModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-xl bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-xl bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <FileCode className="w-4 h-4 text-emerald-400" />
+                <FileCode className="w-4 h-4 text-[#5BC0DE]" />
                 Monaco Editor Playground
               </h3>
               <button
                 onClick={() => setShowPlaygroundModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="space-y-3 mb-5 text-xs">
-              <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg">
-                <span className="font-semibold text-emerald-400">1. Multi-Cursor Editing</span>
+              <div className="p-3 bg-[#1C2541] border border-[#3A506B]/60 rounded-lg">
+                <span className="font-semibold text-[#5BC0DE]">1. Multi-Cursor Editing</span>
                 <p className="text-slate-400 text-[11px] mt-1">
-                  Hold <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">Ctrl+Alt+Down</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">Ctrl+D</kbd> to add multiple cursors across lines.
+                  Hold <kbd className="px-1.5 py-0.5 rounded bg-[#3A506B]/60 text-slate-300 font-mono text-[10px]">Ctrl+Alt+Down</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-[#3A506B]/60 text-slate-300 font-mono text-[10px]">Ctrl+D</kbd> to add multiple cursors across lines.
                 </p>
               </div>
-              <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg">
-                <span className="font-semibold text-emerald-400">2. Interactive Breakpoints</span>
+              <div className="p-3 bg-[#1C2541] border border-[#3A506B]/60 rounded-lg">
+                <span className="font-semibold text-[#5BC0DE]">2. Interactive Breakpoints</span>
                 <p className="text-slate-400 text-[11px] mt-1">
-                  Click the margin to the left of any line number (or press <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">F9</kbd>) to drop glowing breakpoints.
+                  Click the margin to the left of any line number (or press <kbd className="px-1.5 py-0.5 rounded bg-[#3A506B]/60 text-slate-300 font-mono text-[10px]">F9</kbd>) to drop glowing breakpoints.
                 </p>
               </div>
-              <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg">
-                <span className="font-semibold text-emerald-400">3. Fast Line Manipulation</span>
+              <div className="p-3 bg-[#1C2541] border border-[#3A506B]/60 rounded-lg">
+                <span className="font-semibold text-[#5BC0DE]">3. Fast Line Manipulation</span>
                 <p className="text-slate-400 text-[11px] mt-1">
-                  Use <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">Alt+Up/Down</kbd> to move lines, and <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">Shift+Alt+Up/Down</kbd> to duplicate lines.
+                  Use <kbd className="px-1.5 py-0.5 rounded bg-[#3A506B]/60 text-slate-300 font-mono text-[10px]">Alt+Up/Down</kbd> to move lines, and <kbd className="px-1.5 py-0.5 rounded bg-[#3A506B]/60 text-slate-300 font-mono text-[10px]">Shift+Alt+Up/Down</kbd> to duplicate lines.
                 </p>
               </div>
-              <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg">
-                <span className="font-semibold text-emerald-400">4. Go to Line & Symbols</span>
+              <div className="p-3 bg-[#1C2541] border border-[#3A506B]/60 rounded-lg">
+                <span className="font-semibold text-[#5BC0DE]">4. Go to Line & Symbols</span>
                 <p className="text-slate-400 text-[11px] mt-1">
-                  Press <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">Ctrl+G</kbd> to jump to line numbers and <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">Ctrl+T</kbd> to locate workspace symbols.
+                  Press <kbd className="px-1.5 py-0.5 rounded bg-[#3A506B]/60 text-slate-300 font-mono text-[10px]">Ctrl+G</kbd> to jump to line numbers and <kbd className="px-1.5 py-0.5 rounded bg-[#3A506B]/60 text-slate-300 font-mono text-[10px]">Ctrl+T</kbd> to locate workspace symbols.
                 </p>
               </div>
             </div>
             <div className="flex justify-end">
               <button
                 onClick={() => setShowPlaygroundModal(false)}
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
               >
                 Close
               </button>
@@ -3421,43 +3429,43 @@ export const TopMenuBar: React.FC = () => {
       {/* Open Walkthrough Modal */}
       {showWalkthroughModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-xl bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-xl bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-emerald-400" />
+                <Sparkles className="w-4 h-4 text-[#5BC0DE]" />
                 FaultNova Walkthrough
               </h3>
               <button
                 onClick={() => setShowWalkthroughModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="space-y-3 mb-5 text-xs text-slate-300">
-              <div className="flex items-start gap-3 p-3 bg-slate-900 border border-slate-800 rounded-lg">
-                <span className="flex items-center justify-center w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold shrink-0">1</span>
+              <div className="flex items-start gap-3 p-3 bg-[#1C2541] border border-[#3A506B]/60 rounded-lg">
+                <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#D97706] text-white text-[11px] font-bold shrink-0">1</span>
                 <div>
                   <div className="font-semibold text-slate-100 mb-0.5">Target Registration & SSRF Safe Guard</div>
                   <div className="text-[11px] text-slate-400">Add a project with its target URL and authorized domain list. Cloud metadata IP ranges are strictly filtered.</div>
                 </div>
               </div>
-              <div className="flex items-start gap-3 p-3 bg-slate-900 border border-slate-800 rounded-lg">
-                <span className="flex items-center justify-center w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold shrink-0">2</span>
+              <div className="flex items-start gap-3 p-3 bg-[#1C2541] border border-[#3A506B]/60 rounded-lg">
+                <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#D97706] text-white text-[11px] font-bold shrink-0">2</span>
                 <div>
                   <div className="font-semibold text-slate-100 mb-0.5">Autonomous Browser Exploration</div>
                   <div className="text-[11px] text-slate-400">Launch the AI exploration agent in Live Canvas. The agent maps user paths, forms, and network requests.</div>
                 </div>
               </div>
-              <div className="flex items-start gap-3 p-3 bg-slate-900 border border-slate-800 rounded-lg">
-                <span className="flex items-center justify-center w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold shrink-0">3</span>
+              <div className="flex items-start gap-3 p-3 bg-[#1C2541] border border-[#3A506B]/60 rounded-lg">
+                <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#D97706] text-white text-[11px] font-bold shrink-0">3</span>
                 <div>
                   <div className="font-semibold text-slate-100 mb-0.5">Chaos Fault Injection</div>
                   <div className="text-[11px] text-slate-400">Trigger simulated 3.2s network latency or offline network partition to verify application resilience.</div>
                 </div>
               </div>
-              <div className="flex items-start gap-3 p-3 bg-slate-900 border border-slate-800 rounded-lg">
-                <span className="flex items-center justify-center w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold shrink-0">4</span>
+              <div className="flex items-start gap-3 p-3 bg-[#1C2541] border border-[#3A506B]/60 rounded-lg">
+                <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#D97706] text-white text-[11px] font-bold shrink-0">4</span>
                 <div>
                   <div className="font-semibold text-slate-100 mb-0.5">Code Fixes & AI Chat</div>
                   <div className="text-[11px] text-slate-400">Write test fixes in the Monaco Editor and ask Gemini with attached file context to review your changes.</div>
@@ -3467,7 +3475,7 @@ export const TopMenuBar: React.FC = () => {
             <div className="flex justify-end">
               <button
                 onClick={() => setShowWalkthroughModal(false)}
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
               >
                 Got It
               </button>
@@ -3479,10 +3487,10 @@ export const TopMenuBar: React.FC = () => {
       {/* Provide Feedback Modal */}
       {showFeedbackModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-md bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-md bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-emerald-400" />
+                <Sparkles className="w-4 h-4 text-[#5BC0DE]" />
                 Provide Feedback
               </h3>
               <button
@@ -3490,14 +3498,14 @@ export const TopMenuBar: React.FC = () => {
                   setShowFeedbackModal(false);
                   setFeedbackSubmitted(false);
                 }}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             {feedbackSubmitted ? (
               <div className="text-center py-6">
-                <Check className="w-10 h-10 text-emerald-400 mx-auto mb-2" />
+                <Check className="w-10 h-10 text-[#5BC0DE] mx-auto mb-2" />
                 <h4 className="text-sm font-medium text-slate-100 mb-1">Thank you for your feedback!</h4>
                 <p className="text-xs text-slate-400 mb-4">Your input helps improve FaultNova.</p>
                 <button
@@ -3505,7 +3513,7 @@ export const TopMenuBar: React.FC = () => {
                     setShowFeedbackModal(false);
                     setFeedbackSubmitted(false);
                   }}
-                  className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+                  className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
                 >
                   Close
                 </button>
@@ -3530,8 +3538,8 @@ export const TopMenuBar: React.FC = () => {
                         key={cat}
                         onClick={() => setFeedbackCategory(cat)}
                         className={`flex-1 py-1.5 text-xs rounded-lg border capitalize cursor-pointer transition-colors ${feedbackCategory === cat
-                          ? 'bg-emerald-600/20 border-emerald-500 text-emerald-300 font-medium'
-                          : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200'
+                          ? 'bg-[#D97706]/20 border-[#5BC0DE] text-[#F4D6B0] font-medium'
+                          : 'bg-[#1C2541] border-[#3A506B] text-slate-400 hover:text-slate-200'
                           }`}
                       >
                         {cat}
@@ -3546,7 +3554,7 @@ export const TopMenuBar: React.FC = () => {
                     value={feedbackComment}
                     onChange={(e) => setFeedbackComment(e.target.value)}
                     placeholder="Tell us what you loved, what felt clunky, or what you would like to see..."
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 text-xs focus:outline-none focus:border-emerald-500 resize-none"
+                    className="w-full px-3 py-2 bg-[#1C2541] border border-[#3A506B] rounded-lg text-slate-200 text-xs focus:outline-none focus:border-[#5BC0DE] resize-none"
                     required
                   />
                 </div>
@@ -3554,13 +3562,13 @@ export const TopMenuBar: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowFeedbackModal(false)}
-                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-[#3A506B]/60 hover:bg-[#3A506B] text-slate-300 text-xs font-medium cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+                    className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
                   >
                     Submit Feedback
                   </button>
@@ -3574,26 +3582,26 @@ export const TopMenuBar: React.FC = () => {
       {/* View License Modal */}
       {showLicenseModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-lg bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-lg bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Info className="w-4 h-4 text-emerald-400" />
+                <Info className="w-4 h-4 text-[#5BC0DE]" />
                 License Information
               </h3>
               <button
                 onClick={() => setShowLicenseModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg font-mono text-[11px] text-slate-300 max-h-60 overflow-y-auto leading-relaxed mb-4">
+            <div className="p-3 bg-[#1C2541] border border-[#3A506B]/60 rounded-lg font-mono text-[11px] text-slate-300 max-h-60 overflow-y-auto leading-relaxed mb-4">
               <p className="font-semibold text-slate-100 mb-2">Apache License, Version 2.0</p>
               <p className="mb-2">Copyright (c) 2026 FaultNova Project Contributors.</p>
               <p className="text-slate-400 leading-normal mb-2">
                 Licensed under the Apache License, Version 2.0 (the &quot;License&quot;); you may not use this file except in compliance with the License. You may obtain a copy of the License at
               </p>
-              <p className="text-emerald-400 mb-2">http://www.apache.org/licenses/LICENSE-2.0</p>
+              <p className="text-[#5BC0DE] mb-2">http://www.apache.org/licenses/LICENSE-2.0</p>
               <p className="text-slate-400 leading-normal">
                 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
               </p>
@@ -3601,7 +3609,7 @@ export const TopMenuBar: React.FC = () => {
             <div className="flex justify-end">
               <button
                 onClick={() => setShowLicenseModal(false)}
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
               >
                 Done
               </button>
@@ -3613,15 +3621,15 @@ export const TopMenuBar: React.FC = () => {
       {/* Open Process Explorer Modal */}
       {showProcessExplorerModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-xl bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <div className="w-full max-w-xl bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-[#3A506B]/60 pb-3 mb-4">
               <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-emerald-400" />
+                <Sliders className="w-4 h-4 text-[#5BC0DE]" />
                 Process Explorer
               </h3>
               <button
                 onClick={() => setShowProcessExplorerModal(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200"
+                className="p-1 rounded hover:bg-[#3A506B]/60 text-slate-400 hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -3636,11 +3644,11 @@ export const TopMenuBar: React.FC = () => {
               ].map((proc, pIdx) => (
                 <div
                   key={pIdx}
-                  className="p-3 bg-slate-900 border border-slate-800 rounded-lg flex items-center justify-between"
+                  className="p-3 bg-[#1C2541] border border-[#3A506B]/60 rounded-lg flex items-center justify-between"
                 >
                   <div>
                     <div className="text-xs font-medium text-slate-200 flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                      <span className="w-2 h-2 rounded-full bg-[#5BC0DE]" />
                       {proc.name}
                     </div>
                     <div className="text-[10px] font-mono text-slate-400 mt-0.5">
@@ -3649,7 +3657,7 @@ export const TopMenuBar: React.FC = () => {
                   </div>
                   <div className="text-right">
                     <span className="text-xs font-mono text-slate-300">{proc.mem}</span>
-                    <div className="text-[10px] text-emerald-400 font-medium">{proc.status}</div>
+                    <div className="text-[10px] text-[#5BC0DE] font-medium">{proc.status}</div>
                   </div>
                 </div>
               ))}
@@ -3657,7 +3665,7 @@ export const TopMenuBar: React.FC = () => {
             <div className="flex justify-end">
               <button
                 onClick={() => setShowProcessExplorerModal(false)}
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
               >
                 Close
               </button>
@@ -3669,18 +3677,18 @@ export const TopMenuBar: React.FC = () => {
       {/* Check for Updates Modal */}
       {showUpdatesModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
-          <div className="w-full max-w-sm bg-[#0e1420] border border-slate-700 rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150 text-center">
-            <Check className="w-10 h-10 text-emerald-400 mx-auto mb-2" />
+          <div className="w-full max-w-sm bg-[#1C2541] border border-[#3A506B] rounded-xl shadow-2xl overflow-hidden p-6 animate-in zoom-in-95 duration-150 text-center">
+            <Check className="w-10 h-10 text-[#5BC0DE] mx-auto mb-2" />
             <h3 className="text-sm font-semibold text-slate-100 mb-1">You&apos;re Up to Date!</h3>
             <p className="text-xs text-slate-400 mb-4 leading-relaxed">
               FaultNova is running the latest release (v1.0.0 — Production Build).
             </p>
-            <div className="p-2.5 bg-slate-900 border border-slate-800 rounded-lg font-mono text-[11px] text-slate-300 mb-5">
-              Build Hash: <span className="text-emerald-400">c8f94e2</span>
+            <div className="p-2.5 bg-[#1C2541] border border-[#3A506B]/60 rounded-lg font-mono text-[11px] text-slate-300 mb-5">
+              Build Hash: <span className="text-[#5BC0DE]">c8f94e2</span>
             </div>
             <button
               onClick={() => setShowUpdatesModal(false)}
-              className="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer"
+              className="w-full py-1.5 rounded-lg bg-[#D97706] hover:bg-[#e6820e] text-white text-xs font-medium cursor-pointer"
             >
               OK
             </button>

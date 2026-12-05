@@ -39,8 +39,14 @@ class Settings(BaseSettings):
         return v
 
     # Database
-    # Defaults to SQLite for local friction-free development; easily points to PostgreSQL in Docker / Prod
+    # Primary database is PostgreSQL configured via DATABASE_URL in .env.
+    # Falls back to SQLite only when DATABASE_URL is unset (e.g., isolated local tests).
     DATABASE_URL: str = "sqlite:///./chaos_canary.db"
+    DB_POOL_SIZE: int = 10
+    DB_MAX_OVERFLOW: int = 20
+    DB_POOL_TIMEOUT: int = 30
+    DB_POOL_RECYCLE: int = 1800
+    DB_ECHO: bool = False
 
     # Redis URL
     REDIS_URL: str = "redis://localhost:6379/0"
@@ -59,6 +65,11 @@ class Settings(BaseSettings):
     MAX_UPLOAD_SIZE_MB: int = 25
     MAX_CONTEXT_FILE_SIZE_KB: int = 100
     ALLOWED_TARGET_DOMAINS: Union[List[str], str] = ["localhost", "127.0.0.1", "example.com"]
+
+    # Playwright Browser Session Settings (Phase 3.1)
+    MAX_CONCURRENT_BROWSER_SESSIONS: int = 5
+    BROWSER_DEFAULT_TIMEOUT_MS: int = 30000
+    BROWSER_HEADLESS_DEFAULT: bool = True
 
     @field_validator("ALLOWED_TARGET_DOMAINS", mode="before")
     @classmethod

@@ -1,5 +1,5 @@
 from logging.config import fileConfig
-from sqlalchemy import engine_from_config
+from sqlalchemy import create_engine
 from sqlalchemy import pool
 from alembic import context
 
@@ -10,6 +10,7 @@ import backend.app.models.organization # noqa
 import backend.app.models.project # noqa
 import backend.app.models.environment # noqa
 import backend.app.models.chat # noqa
+import backend.app.models.browser_session # noqa
 
 config = context.config
 
@@ -18,8 +19,13 @@ if config.config_file_name is not None:
 
 target_metadata = Base.metadata
 
+
+def _resolve_database_url() -> str:
+    return config.get_main_option("sqlalchemy.url") or settings.DATABASE_URL
+
+
 def run_migrations_offline() -> None:
-    url = config.get_main_option("sqlalchemy.url") or settings.DATABASE_URL
+    url = _resolve_database_url()
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -30,16 +36,10 @@ def run_migrations_offline() -> None:
     with context.begin_transaction():
         context.run_migrations()
 
+
 def run_migrations_online() -> None:
-    configuration = config.get_section(config.config_ini_section, {})
-    db_url = config.get_main_option("sqlalchemy.url") or settings.DATABASE_URL
-    configuration["sqlalchemy.url"] = db_url
-    
-    connectable = engine_from_config(
-        configuration,
-        prefix="sqlalchemy.",
-        poolclass=pool.NullPool,
-    )
+    db_url = _resolve_database_url()
+    connectable = create_engine(db_url, poolclass=pool.NullPool)
 
     with connectable.connect() as connection:
         context.configure(

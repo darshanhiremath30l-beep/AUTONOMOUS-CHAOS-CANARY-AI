@@ -34,32 +34,30 @@ export const ProjectsOverviewList: React.FC<ProjectsOverviewListProps> = ({
   };
 
   return (
-    <div className="p-5 rounded-xl border border-slate-800 bg-[#0c111c] flex flex-col h-full">
-      {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-800/80 mb-4">
+    <div className="p-5 rounded-2xl fn-surface-card flex flex-col h-full">
+      <div className="flex items-center justify-between pb-3 border-b border-[#3A506B]/60 mb-4">
         <div className="flex items-center gap-2">
-          <FolderKanban className="w-4 h-4 text-emerald-400" />
-          <h2 className="text-sm font-semibold text-slate-200">Registered Projects</h2>
+          <FolderKanban className="w-4 h-4 text-[#5BC0DE]" />
+          <h2 className="text-sm font-semibold text-slate-100">Registered Projects</h2>
         </div>
         <button
           onClick={() => setActiveNav('projects')}
-          className="flex items-center gap-1 text-[11px] font-medium text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
+          className="flex items-center gap-1 text-[11px] font-medium text-[#5BC0DE] hover:text-[#F4D6B0] transition-colors cursor-pointer"
         >
           <span>Manage Projects</span>
           <ArrowRight className="w-3 h-3" />
         </button>
       </div>
 
-      {/* Projects List */}
       <div className="flex-1 overflow-y-auto space-y-2.5 max-h-[320px] pr-1">
         {isLoading ? (
           <div className="animate-pulse space-y-2">
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="h-16 bg-slate-800/50 rounded-lg" />
+              <div key={i} className="h-16 bg-[#3A506B]/40 rounded-xl" />
             ))}
           </div>
         ) : projects.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-8 text-center text-slate-500">
+          <div className="flex flex-col items-center justify-center py-8 text-center text-slate-400">
             <FolderKanban className="w-8 h-8 mb-2 opacity-50" />
             <p className="text-xs">No projects registered yet.</p>
           </div>
@@ -70,20 +68,20 @@ export const ProjectsOverviewList: React.FC<ProjectsOverviewListProps> = ({
               <div
                 key={project.id}
                 onClick={() => onSelectProject(isSelected ? undefined : project.id)}
-                className={`p-3 rounded-lg border transition-all cursor-pointer ${
+                className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-emerald-950/20 border-emerald-500/50 ring-1 ring-emerald-500/30'
-                    : 'bg-[#0f172a]/60 border-slate-800/80 hover:border-slate-700 hover:bg-[#111a2e]'
+                    ? 'bg-[#0B132B]/90 border-[#5BC0DE]/70 ring-1 ring-[#5BC0DE]/30'
+                    : 'bg-[#0B132B]/55 border-[#3A506B]/60 hover:border-[#5BC0DE]/45 hover:bg-[#1C2541]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold text-slate-200">{project.name}</span>
+                    <span className="text-xs font-semibold text-[#F4D6B0]">{project.name}</span>
                     <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded font-medium ${
+                      className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
                         project.is_active
-                          ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-                          : 'bg-slate-800 text-slate-400'
+                          ? 'bg-[#5BC0DE]/15 text-[#5BC0DE] border border-[#5BC0DE]/40'
+                          : 'bg-[#3A506B]/50 text-slate-300'
                       }`}
                     >
                       {project.is_active ? 'Active' : 'Inactive'}
@@ -91,25 +89,23 @@ export const ProjectsOverviewList: React.FC<ProjectsOverviewListProps> = ({
                   </div>
 
                   <span className="text-[10px] text-slate-400 flex items-center gap-1">
-                    <Calendar className="w-3 h-3 text-slate-500" />
+                    <Calendar className="w-3 h-3 text-[#D97706]" />
                     {formatDate(project.updated_at || project.created_at)}
                   </span>
                 </div>
 
-                {/* Target URL */}
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-400 truncate mb-2">
-                  <Globe className="w-3 h-3 text-slate-500 shrink-0" />
+                <div className="flex items-center gap-1.5 text-[11px] text-slate-300 truncate mb-2">
+                  <Globe className="w-3 h-3 text-[#5BC0DE] shrink-0" />
                   <span className="truncate">{project.target_url}</span>
                 </div>
 
-                {/* Environment stats */}
-                <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1.5 border-t border-slate-800/50">
+                <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1.5 border-t border-[#3A506B]/45">
                   <div className="flex items-center gap-1.5">
-                    <Server className="w-3 h-3 text-cyan-400" />
+                    <Server className="w-3 h-3 text-[#F4D6B0]" />
                     <span>{project.environments_count} Environment(s)</span>
                   </div>
                   {project.active_environment_name && (
-                    <span className="text-cyan-400 font-medium truncate max-w-[120px]">
+                    <span className="text-[#5BC0DE] font-medium truncate max-w-[120px]">
                       Active: {project.active_environment_name}
                     </span>
                   )}

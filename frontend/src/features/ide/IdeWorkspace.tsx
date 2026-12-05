@@ -11,15 +11,15 @@ export const IdeWorkspace: React.FC = () => {
   const { ideTab, setIdeTab, isTerminalOpen, setIsTerminalOpen } = useWorkspace();
 
   return (
-    <div className="flex-1 h-full flex flex-col bg-[#0b0f17] overflow-hidden select-none">
+    <div className="flex-1 h-full flex flex-col bg-[#0B132B] overflow-hidden select-none">
       {/* Switchable Tabs matching the screenshot */}
-      <div className="h-10 px-3 border-b border-slate-800/80 bg-[#0e1420] flex items-center justify-between shrink-0">
-        <div className="flex items-center gap-1.5 p-0.5 rounded-lg bg-slate-900 border border-slate-800">
+      <div className="h-10 px-3 border-b border-[#3A506B]/80 bg-[#1C2541] flex items-center justify-between shrink-0">
+        <div className="flex items-center gap-1.5 p-0.5 rounded-lg bg-[#1C2541] border border-[#3A506B]/60">
           <button
             onClick={() => setIdeTab('explorer')}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
               ideTab === 'explorer'
-                ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 shadow-sm'
+                ? 'bg-[#1C2541]/80 text-[#F4D6B0] border border-[#5BC0DE]/40 shadow-sm'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -31,11 +31,11 @@ export const IdeWorkspace: React.FC = () => {
             onClick={() => setIdeTab('chat')}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
               ideTab === 'chat'
-                ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 shadow-sm'
+                ? 'bg-[#1C2541]/80 text-[#F4D6B0] border border-[#5BC0DE]/40 shadow-sm'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+            <Sparkles className="w-3.5 h-3.5 text-[#5BC0DE]" />
             <span>Gemini Chat</span>
           </button>
         </div>
@@ -45,12 +45,12 @@ export const IdeWorkspace: React.FC = () => {
           onClick={() => setIsTerminalOpen((prev) => !prev)}
           className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
             isTerminalOpen
-              ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 shadow-sm'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+              ? 'bg-[#1C2541]/80 text-[#F4D6B0] border border-[#5BC0DE]/40 shadow-sm'
+              : 'text-slate-400 hover:text-slate-200 hover:bg-[#3A506B]/60'
           }`}
           title="Toggle Terminal Drawer (Ctrl+`)"
         >
-          <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+          <Terminal className="w-3.5 h-3.5 text-[#5BC0DE]" />
           <span>Terminal</span>
         </button>
       </div>
