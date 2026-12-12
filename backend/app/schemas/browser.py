@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import List, Optional
+from typing import Dict, List, Optional, Any
 from pydantic import BaseModel, Field
 
 
@@ -47,3 +47,106 @@ class BrowserRuntimeStatusResponse(BaseModel):
     supports_headed: bool = True
     status: str  # 'ready' | 'unavailable'
     message: str
+
+
+class ElementDetectionRequest(BaseModel):
+    include_hidden: bool = Field(False, description="Include non-visible/offscreen interactive elements")
+    max_elements: int = Field(250, ge=1, le=1000, description="Maximum interactive elements to extract")
+
+
+class DetectedElementResponse(BaseModel):
+    id: str
+    session_id: str
+    project_id: str
+    page_url: str
+    category: str
+    tag_name: str
+    element_type: Optional[str] = None
+    role: Optional[str] = None
+    label: Optional[str] = None
+    selector: str
+    xpath: Optional[str] = None
+    is_visible: bool
+    is_enabled: bool
+    is_required: bool
+    bounding_box: Optional[Dict[str, Any]] = None
+    attributes: Optional[Dict[str, Any]] = None
+    confidence_score: float
+    created_at: datetime
+    updated_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class ElementDetectionSummary(BaseModel):
+    total: int
+    visible_count: int
+    hidden_count: int
+    by_category: Dict[str, int]
+
+
+class BrowserElementScanResponse(BaseModel):
+    session_id: str
+    page_url: str
+    page_title: Optional[str] = None
+    summary: ElementDetectionSummary
+    elements: List[DetectedElementResponse]
+    scanned_at: datetime
+
+
+class ExplorationRunRequest(BaseModel):
+    start_url: Optional[str] = Field(None, max_length=512)
+    max_pages: int = Field(5, ge=1, le=25)
+    max_depth: int = Field(2, ge=0, le=5)
+    max_interactions_per_page: int = Field(6, ge=0, le=20)
+    safe_mode: bool = Field(True, description="Block destructive actions and sensitive form submissions")
+
+
+class ExplorationStepResponse(BaseModel):
+    id: str
+    run_id: str
+    step_order: int
+    depth: int
+    action_type: str
+    page_url: str
+    target_selector: Optional[str] = None
+    target_label: Optional[str] = None
+    outcome: str
+    http_status: Optional[int] = None
+    resulting_url: Optional[str] = None
+    page_title: Optional[str] = None
+    duration_ms: int
+    details: Optional[Dict[str, Any]] = None
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class ExplorationRunResponse(BaseModel):
+    id: str
+    session_id: str
+    project_id: str
+    start_url: str
+    status: str
+    max_pages: int
+    max_depth: int
+    max_interactions_per_page: int
+    safe_mode: bool
+    pages_visited: int
+    elements_discovered: int
+    interactions_executed: int
+    interactions_skipped: int
+    errors_detected: int
+    visited_urls: List[str] = Field(default_factory=list)
+    summary: Optional[Dict[str, Any]] = None
+    error_message: Optional[str] = None
+    started_at: Optional[datetime] = None
+    completed_at: Optional[datetime] = None
+    created_at: datetime
+    updated_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class ExplorationRunDetailResponse(ExplorationRunResponse):
+    steps: List[ExplorationStepResponse] = Field(default_factory=list)

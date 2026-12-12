@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime
-from typing import Optional
+from typing import List, Optional
 from sqlalchemy import String, Boolean, Integer, Text, DateTime, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from backend.app.database.base import Base, TimestampMixin
@@ -32,3 +32,5 @@ class BrowserSession(Base, TimestampMixin):
     # Relationships
     project: Mapped["Project"] = relationship("Project", back_populates="browser_sessions")
     environment: Mapped[Optional["Environment"]] = relationship("Environment", back_populates="browser_sessions")
+    detected_elements: Mapped[List["DetectedElement"]] = relationship("DetectedElement", back_populates="session", cascade="all, delete-orphan")
+    exploration_runs: Mapped[List["ExplorationRun"]] = relationship("ExplorationRun", back_populates="session", cascade="all, delete-orphan")

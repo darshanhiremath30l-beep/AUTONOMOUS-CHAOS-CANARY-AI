@@ -5,9 +5,14 @@ from sqlalchemy.orm import Session
 from backend.app.database.session import get_db
 from backend.app.modules.browser.service import browser_service
 from backend.app.schemas.browser import (
+    BrowserElementScanResponse,
     BrowserRuntimeStatusResponse,
     BrowserSessionCreateRequest,
     BrowserSessionResponse,
+    ElementDetectionRequest,
+    ExplorationRunDetailResponse,
+    ExplorationRunRequest,
+    ExplorationRunResponse,
 )
 
 router = APIRouter(prefix="/browser", tags=["Browser Automation & Sessions"])
@@ -59,3 +64,51 @@ def stop_browser_session(session_id: str, db: Session = Depends(get_db)):
 def delete_browser_session(session_id: str, db: Session = Depends(get_db)):
     """Stop (if running) and delete a browser session record."""
     return browser_service.delete_session(db, session_id)
+
+
+@router.post("/sessions/{session_id}/detect-elements", response_model=BrowserElementScanResponse)
+def detect_browser_session_elements(
+    session_id: str,
+    payload: Optional[ElementDetectionRequest] = None,
+    db: Session = Depends(get_db),
+):
+    """Inspect the active Playwright DOM to identify interactive elements and persist them to PostgreSQL."""
+    return browser_service.detect_session_elements(db, session_id, payload)
+
+
+@router.get("/sessions/{session_id}/elements", response_model=BrowserElementScanResponse)
+def list_browser_session_elements(
+    session_id: str,
+    category: Optional[str] = Query(None, description="Filter by category: button, link, form, input, menu, other_interactive"),
+    visible_only: bool = Query(False, description="Only return visible elements"),
+    db: Session = Depends(get_db),
+):
+    """Retrieve persisted detected elements and category summary for a browser session."""
+    return browser_service.list_session_elements(
+        db=db,
+        session_id=session_id,
+        category=category,
+        visible_only=visible_only,
+    )
+
+
+@router.post("/sessions/{session_id}/explore", response_model=ExplorationRunDetailResponse)
+def explore_browser_session(
+    session_id: str,
+    payload: Optional[ExplorationRunRequest] = None,
+    db: Session = Depends(get_db),
+):
+    """Run bounded autonomous exploration on an active Playwright session and record steps in PostgreSQL."""
+    return browser_service.start_exploration(db, session_id, payload)
+
+
+@router.get("/sessions/{session_id}/explorations", response_model=List[ExplorationRunResponse])
+def list_browser_session_explorations(session_id: str, db: Session = Depends(get_db)):
+    """List persisted autonomous exploration runs for a browser session."""
+    return browser_service.list_explorations(db, session_id)
+
+
+@router.get("/explorations/{run_id}", response_model=ExplorationRunDetailResponse)
+def get_exploration_run_details(run_id: str, db: Session = Depends(get_db)):
+    """Retrieve an exploration run and its ordered step-by-step audit trail."""
+    return browser_service.get_exploration(db, run_id)

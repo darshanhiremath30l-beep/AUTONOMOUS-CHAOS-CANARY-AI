@@ -11,6 +11,8 @@ import backend.app.models.project # noqa
 import backend.app.models.environment # noqa
 import backend.app.models.chat # noqa
 import backend.app.models.browser_session # noqa
+import backend.app.models.detected_element # noqa
+import backend.app.models.exploration # noqa
 
 config = context.config
 

@@ -18,12 +18,24 @@ from backend.app.core.logging import logger
 from backend.app.core.security import validate_target_url
 from backend.app.database import session as db_session
 from backend.app.models.browser_session import BrowserSession
+from backend.app.models.detected_element import DetectedElement
 from backend.app.models.environment import Environment
+from backend.app.models.exploration import ExplorationRun, ExplorationStep
 from backend.app.models.project import Project
+from backend.app.modules.browser.detector import extract_interactive_elements
+from backend.app.modules.browser.explorer import run_autonomous_exploration
 from backend.app.schemas.browser import (
+    BrowserElementScanResponse,
     BrowserRuntimeStatusResponse,
     BrowserSessionCreateRequest,
     BrowserSessionResponse,
+    DetectedElementResponse,
+    ElementDetectionRequest,
+    ElementDetectionSummary,
+    ExplorationRunDetailResponse,
+    ExplorationRunRequest,
+    ExplorationRunResponse,
+    ExplorationStepResponse,
 )
 
 try:
@@ -89,6 +101,7 @@ class BrowserService:
         self._handles: Dict[str, _RuntimeHandle] = {}
         self._state_lock = threading.RLock()
         self._pending_keys: set[tuple[str, Optional[str], str]] = set()
+        self._exploring_sessions: set[str] = set()
         self._started = False
 
     # ------------------------------------------------------------------
@@ -213,6 +226,19 @@ class BrowserService:
             if reconciled:
                 db.commit()
                 logger.info(f"Reconciled {reconciled} stale browser session(s) from prior run.")
+
+            stale_runs = (
+                db.query(ExplorationRun)
+                .filter(ExplorationRun.status == "running")
+                .all()
+            )
+            for erun in stale_runs:
+                erun.status = "stopped"
+                erun.completed_at = now
+                if not erun.error_message:
+                    erun.error_message = "Exploration interrupted on backend restart."
+            if stale_runs:
+                db.commit()
             return reconciled
         except Exception as exc:
             db.rollback()
@@ -748,6 +774,341 @@ class BrowserService:
         db.delete(row)
         db.commit()
         return {"status": "deleted", "id": session_id}
+
+    # ------------------------------------------------------------------
+    # Feature 3.2: Intelligent Element Detection
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def _build_element_summary(rows: List[DetectedElement]) -> ElementDetectionSummary:
+        categories = {
+            "button": 0,
+            "link": 0,
+            "form": 0,
+            "input": 0,
+            "menu": 0,
+            "other_interactive": 0,
+        }
+        visible_count = 0
+        hidden_count = 0
+        for item in rows:
+            if item.is_visible:
+                visible_count += 1
+            else:
+                hidden_count += 1
+            categories[item.category] = categories.get(item.category, 0) + 1
+
+        return ElementDetectionSummary(
+            total=len(rows),
+            visible_count=visible_count,
+            hidden_count=hidden_count,
+            by_category=categories,
+        )
+
+    def detect_session_elements(
+        self,
+        db: Session,
+        session_id: str,
+        payload: Optional[ElementDetectionRequest] = None,
+    ) -> BrowserElementScanResponse:
+        row = db.query(BrowserSession).filter(BrowserSession.id == session_id).first()
+        if not row:
+            raise NotFoundException(f"Browser session '{session_id}' not found.")
+
+        self._sync_runtime_disconnect_state(db, [row])
+        with self._state_lock:
+            handle = self._handles.get(session_id)
+
+        if row.status != "active" or not handle or not self.is_runtime_alive(session_id):
+            raise ChaosCanaryException(
+                f"Cannot scan elements: browser session '{session_id}' is '{row.status}' and not live.",
+                status_code=status.HTTP_400_BAD_REQUEST,
+                code="SESSION_NOT_ACTIVE",
+            )
+
+        opts = payload or ElementDetectionRequest()
+
+        async def _scan_live_page():
+            current_url = (handle.page.url or row.final_url or row.target_url)[:512]
+            current_title = (await handle.page.title() or row.page_title or "")[:255] or None
+            extracted = await extract_interactive_elements(
+                handle.page,
+                include_hidden=opts.include_hidden,
+                max_elements=opts.max_elements,
+            )
+            return current_url, current_title, extracted
+
+        try:
+            page_url, page_title, extracted = self._run_coro(_scan_live_page(), timeout=30.0)
+        except Exception as exc:
+            logger.error(f"Element scan failed on session {session_id}: {type(exc).__name__}")
+            raise ChaosCanaryException(
+                f"Failed to scan interactive elements: {type(exc).__name__}",
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                code="ELEMENT_SCAN_FAILED",
+            ) from exc
+
+        now = _utc_now()
+        try:
+            db.query(DetectedElement).filter(DetectedElement.session_id == session_id).delete()
+            new_rows: List[DetectedElement] = []
+            for item in extracted:
+                elem = DetectedElement(
+                    id=f"elem_{uuid.uuid4().hex[:12]}",
+                    session_id=session_id,
+                    project_id=row.project_id,
+                    page_url=page_url,
+                    category=item["category"],
+                    tag_name=item["tag_name"],
+                    element_type=item.get("element_type"),
+                    role=item.get("role"),
+                    label=item.get("label"),
+                    selector=item["selector"],
+                    xpath=item.get("xpath"),
+                    is_visible=bool(item.get("is_visible", True)),
+                    is_enabled=bool(item.get("is_enabled", True)),
+                    is_required=bool(item.get("is_required", False)),
+                    bounding_box=item.get("bounding_box"),
+                    attributes=item.get("attributes") or {},
+                    confidence_score=float(item.get("confidence_score", 1.0)),
+                )
+                db.add(elem)
+                new_rows.append(elem)
+
+            row.final_url = page_url
+            row.page_title = page_title
+            db.commit()
+            for elem in new_rows:
+                db.refresh(elem)
+        except Exception as exc:
+            db.rollback()
+            raise exc
+
+        logger.info(f"Detected {len(new_rows)} interactive element(s) on session {session_id}")
+        return BrowserElementScanResponse(
+            session_id=session_id,
+            page_url=page_url,
+            page_title=page_title,
+            summary=self._build_element_summary(new_rows),
+            elements=[DetectedElementResponse.model_validate(e) for e in new_rows],
+            scanned_at=now,
+        )
+
+    def list_session_elements(
+        self,
+        db: Session,
+        session_id: str,
+        category: Optional[str] = None,
+        visible_only: bool = False,
+    ) -> BrowserElementScanResponse:
+        row = db.query(BrowserSession).filter(BrowserSession.id == session_id).first()
+        if not row:
+            raise NotFoundException(f"Browser session '{session_id}' not found.")
+
+        all_rows = (
+            db.query(DetectedElement)
+            .filter(DetectedElement.session_id == session_id)
+            .order_by(DetectedElement.created_at.asc(), DetectedElement.id.asc())
+            .all()
+        )
+        summary = self._build_element_summary(all_rows)
+
+        filtered = all_rows
+        if category:
+            filtered = [e for e in filtered if e.category == category]
+        if visible_only:
+            filtered = [e for e in filtered if e.is_visible]
+
+        scanned_at = all_rows[-1].updated_at if all_rows else row.updated_at
+        return BrowserElementScanResponse(
+            session_id=session_id,
+            page_url=row.final_url or row.target_url,
+            page_title=row.page_title,
+            summary=summary,
+            elements=[DetectedElementResponse.model_validate(e) for e in filtered],
+            scanned_at=scanned_at,
+        )
+
+    # ------------------------------------------------------------------
+    # Feature 3.3: Autonomous Website Exploration
+    # ------------------------------------------------------------------
+
+    def start_exploration(
+        self,
+        db: Session,
+        session_id: str,
+        payload: Optional[ExplorationRunRequest] = None,
+    ) -> ExplorationRunDetailResponse:
+        row = db.query(BrowserSession).filter(BrowserSession.id == session_id).first()
+        if not row:
+            raise NotFoundException(f"Browser session '{session_id}' not found.")
+
+        self._sync_runtime_disconnect_state(db, [row])
+        with self._state_lock:
+            handle = self._handles.get(session_id)
+            if row.status != "active" or not handle or not self.is_runtime_alive(session_id):
+                raise ChaosCanaryException(
+                    f"Cannot explore: browser session '{session_id}' is '{row.status}' and not live.",
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    code="SESSION_NOT_ACTIVE",
+                )
+            if session_id in self._exploring_sessions:
+                raise ChaosCanaryException(
+                    f"An autonomous exploration run is already active on session '{session_id}'.",
+                    status_code=status.HTTP_409_CONFLICT,
+                    code="EXPLORATION_IN_PROGRESS",
+                )
+            self._exploring_sessions.add(session_id)
+
+        try:
+            opts = payload or ExplorationRunRequest()
+            project = db.query(Project).filter(Project.id == row.project_id).first()
+            env = db.query(Environment).filter(Environment.id == row.environment_id).first() if row.environment_id else None
+
+            allowed_domains: List[str] = []
+            for source in (project.allowed_domains if project else None, env.allowed_domains if env else None):
+                if isinstance(source, list):
+                    allowed_domains.extend(str(d) for d in source if d)
+                elif isinstance(source, dict):
+                    allowed_domains.extend(str(d) for d in source.get("domains", []) if d)
+
+            start_url = (opts.start_url or row.final_url or row.target_url).strip()
+            validate_target_url(start_url, allowed_override=allowed_domains)
+
+            run_id = f"expl_{uuid.uuid4().hex[:12]}"
+            now = _utc_now()
+            run_row = ExplorationRun(
+                id=run_id,
+                session_id=session_id,
+                project_id=row.project_id,
+                start_url=start_url,
+                status="running",
+                max_pages=opts.max_pages,
+                max_depth=opts.max_depth,
+                max_interactions_per_page=opts.max_interactions_per_page,
+                safe_mode=opts.safe_mode,
+                started_at=now,
+            )
+            db.add(run_row)
+            db.commit()
+            db.refresh(run_row)
+
+            try:
+                timeout_sec = max(45.0, (opts.max_pages * (row.timeout_ms / 1000.0)) + 20.0)
+                result = self._run_coro(
+                    run_autonomous_exploration(
+                        page=handle.page,
+                        start_url=start_url,
+                        allowed_domains=allowed_domains,
+                        max_pages=opts.max_pages,
+                        max_depth=opts.max_depth,
+                        max_interactions_per_page=opts.max_interactions_per_page,
+                        safe_mode=opts.safe_mode,
+                        timeout_ms=min(row.timeout_ms, 15000),
+                    ),
+                    timeout=timeout_sec,
+                )
+
+                step_models: List[ExplorationStep] = []
+                for s in result["steps"]:
+                    step_obj = ExplorationStep(
+                        id=f"step_{uuid.uuid4().hex[:12]}",
+                        run_id=run_id,
+                        step_order=s["step_order"],
+                        depth=s["depth"],
+                        action_type=s["action_type"],
+                        page_url=s["page_url"],
+                        target_selector=s.get("target_selector"),
+                        target_label=s.get("target_label"),
+                        outcome=s["outcome"],
+                        http_status=s.get("http_status"),
+                        resulting_url=s.get("resulting_url"),
+                        page_title=s.get("page_title"),
+                        duration_ms=s.get("duration_ms", 0),
+                        details=s.get("details") or {},
+                    )
+                    db.add(step_obj)
+                    step_models.append(step_obj)
+
+                run_row.status = "completed"
+                run_row.pages_visited = result["pages_visited"]
+                run_row.elements_discovered = result["elements_discovered"]
+                run_row.interactions_executed = result["interactions_executed"]
+                run_row.interactions_skipped = result["interactions_skipped"]
+                run_row.errors_detected = result["errors_detected"]
+                run_row.visited_urls = result["visited_urls"]
+                run_row.summary = result["summary"]
+                run_row.completed_at = _utc_now()
+
+                if result.get("last_page_url"):
+                    row.final_url = result["last_page_url"][:512]
+                if result.get("last_page_title"):
+                    row.page_title = result["last_page_title"][:255]
+
+                db.commit()
+                db.refresh(run_row)
+                for sm in step_models:
+                    db.refresh(sm)
+
+                logger.info(
+                    f"Completed exploration run {run_id} on session {session_id} "
+                    f"(pages={run_row.pages_visited}, interactions={run_row.interactions_executed})"
+                )
+                return ExplorationRunDetailResponse(
+                    **ExplorationRunResponse.model_validate(run_row).model_dump(),
+                    steps=[ExplorationStepResponse.model_validate(sm) for sm in step_models],
+                )
+
+            except SecurityViolationException as sec_exc:
+                run_row.status = "failed"
+                run_row.completed_at = _utc_now()
+                run_row.error_message = _sanitize_error_message(sec_exc.message)
+                db.commit()
+                raise sec_exc
+
+            except Exception as exc:
+                run_row.status = "failed"
+                run_row.completed_at = _utc_now()
+                run_row.error_message = _sanitize_error_message(f"Exploration failed: {type(exc).__name__}: {exc}")
+                db.commit()
+                logger.error(f"Exploration run {run_id} failed: {type(exc).__name__}")
+                raise ChaosCanaryException(
+                    run_row.error_message,
+                    status_code=status.HTTP_502_BAD_GATEWAY,
+                    code="EXPLORATION_FAILED",
+                ) from exc
+        finally:
+            with self._state_lock:
+                self._exploring_sessions.discard(session_id)
+
+    def list_explorations(self, db: Session, session_id: str) -> List[ExplorationRunResponse]:
+        row = db.query(BrowserSession).filter(BrowserSession.id == session_id).first()
+        if not row:
+            raise NotFoundException(f"Browser session '{session_id}' not found.")
+
+        runs = (
+            db.query(ExplorationRun)
+            .filter(ExplorationRun.session_id == session_id)
+            .order_by(desc(ExplorationRun.created_at))
+            .all()
+        )
+        return [ExplorationRunResponse.model_validate(r) for r in runs]
+
+    def get_exploration(self, db: Session, run_id: str) -> ExplorationRunDetailResponse:
+        run_row = db.query(ExplorationRun).filter(ExplorationRun.id == run_id).first()
+        if not run_row:
+            raise NotFoundException(f"Exploration run '{run_id}' not found.")
+
+        steps = (
+            db.query(ExplorationStep)
+            .filter(ExplorationStep.run_id == run_id)
+            .order_by(ExplorationStep.step_order.asc())
+            .all()
+        )
+        return ExplorationRunDetailResponse(
+            **ExplorationRunResponse.model_validate(run_row).model_dump(),
+            steps=[ExplorationStepResponse.model_validate(s) for s in steps],
+        )
 
 
 browser_service = BrowserService()

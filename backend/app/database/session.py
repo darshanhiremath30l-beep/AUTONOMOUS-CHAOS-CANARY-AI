@@ -80,7 +80,7 @@ def verify_schema_ready(target_engine: Optional[Engine] = None, database_url: Op
     """Ensure required tables exist; enforce Alembic migrations for non-SQLite primary databases."""
     active_engine = target_engine or engine
     active_url = database_url or settings.DATABASE_URL
-    required_tables = {"organizations", "users", "projects", "environments", "chat_conversations", "chat_messages", "browser_sessions"}
+    required_tables = {"organizations", "users", "projects", "environments", "chat_conversations", "chat_messages", "browser_sessions", "detected_elements", "exploration_runs", "exploration_steps"}
     existing = set(inspect(active_engine).get_table_names())
     missing = required_tables - existing
 
@@ -108,5 +108,7 @@ def init_db():
     import backend.app.models.environment # noqa
     import backend.app.models.chat # noqa
     import backend.app.models.browser_session # noqa
+    import backend.app.models.detected_element # noqa
+    import backend.app.models.exploration # noqa
     Base.metadata.create_all(bind=engine)
     logger.info(f"Database tables initialized (backend={get_database_backend()}).")
